@@ -9,9 +9,9 @@
 <link rel="icon" href="mark.svg?v=2">
 <link rel="preload" href="assets/window.webp?v=2" as="image">
 <link rel="preload" href="assets/display.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script defer src="estimates.js?v=2"></script>
-<script defer src="story.js?v=2"></script>
+<script defer src="story.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#results">Skip to trial results</a>
@@ -27,38 +27,69 @@
     <div aria-live="polite" aria-atomic="true" id="copy">
       <div class="kicker location"><svg width="16" height="19" viewBox="0 0 18 21" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M16 8c0 5-7 11.5-7 11.5S2 13 2 8a7 7 0 1 1 14 0Z"/><circle cx="9" cy="8" r="2.5"/></svg>Haryana, India</div>
       <h1>The House<br>That <em>Never <br>Heard</em></h1>
-      <p>The vaccination camp is today. One family is only just finding out. Could choosing a different messenger have got the news there yesterday?</p>
+      <p>The vaccination camp is today. One family is only just finding out. Would they have heard sooner if someone else had spread the word?</p>
     </div>
     <div class="actions"><a class="primary" href="#village">Spread the news <span>↓</span></a><a href="#results">See the results <span>↘</span></a></div>
   </div>
-  <div class="lower"><span class="note">An illustrated story about two field experiments in India</span></div>
+  <div class="lower"><span class="note">A fictional family · Two real field experiments in India</span></div>
 </header>
 <main>
 <section id="village">
-  <div class="villageLayout wrap">
+  <div class="wrap villageLayout">
     <div class="villageText">
-      <div class="kicker">Yesterday &nbsp; / &nbsp; A thought experiment</div>
-      <h2>One message.<br><em id="places">One home.</em></h2>
-      <p>“The camp is tomorrow.” Each household tells its contacts in the next round. You have just two rounds before morning.</p>
-      <p><b>Tap a house to start there.</b> Can you get the news to all ten homes?</p>
-      <div class="mapKeys"><span>First to hear</span><span>Heard later</span><span>Missed it</span></div>
+      <div class="kicker">A model you can try &nbsp; / &nbsp; Section 3.1</div>
+      <h2>Same number of contacts. <em>Same reach?</em></h2>
+      <p>Households A and B each have three contacts. Whose news will people hear more often? Count every time someone hears it, even if they’ve heard it before.</p>
+      <p><b>Try A, then B.</b> Watch what happens once their contacts pass the news on. You can also start at any other home.</p>
+      <div class="starters" aria-label="Compare two starting households">
+        <button data-home="7">Start at A</button><button data-home="16">Start at B</button>
+      </div>
+      <div class="mapKeys"><span>Source</span><span>Possible recipient</span><span>Out of reach so far</span></div>
     </div>
     <div class="playground">
-      <div id="map" role="group" aria-label="Choose any of ten homes to spread the message">
+      <div class="mapLabel"><b>Fictional village</b><span>20 homes · 50% chance per link</span></div>
+      <div id="map" role="group" aria-label="Illustrative village. Choose a home to start the message.">
         <svg id="roads" viewBox="0 0 900 600" aria-hidden="true"></svg>
       </div>
-      <div class="playbar"><button id="play">▶ Play</button><label for="rounds">Round <output id="roundText">0</output> / 2</label>
-      <input id="rounds" type="range" min="0" max="2" value="0" aria-label="Transmission round"></div>
+      <div class="playbar"><button id="play">▶ Play</button><label for="rounds">Round <output id="roundText">0</output> / 3</label>
+      <input id="rounds" type="range" min="0" max="3" value="0" aria-label="Message round"></div>
+      <div class="tally"><span id="startName">Home A</span><span id="friends"></span><span><strong id="score"></strong> expected hearings</span></div>
       <div id="reached" aria-live="polite"></div>
     </div>
-    <small>This village and its connections are fictional. The researchers could see who came for a vaccine, but they couldn’t trace every conversation.</small>
   </div>
+  <details class="wrap modelNotes"><summary>What exactly are we counting?</summary>
+    <p>Imagine running the same exercise many times. Each time someone hears the message counts, even if they heard it earlier. The average total is the source’s <b>diffusion centrality</b> for the chosen number of rounds. The same person can hear the news twice, so a score of ten needn’t mean ten different people.</p>
+    <p>These homes and connections are fictional. We chose a 50% chance of passing news along each link and a maximum of three rounds. The lines show possible routes, including routes back to the source. A lit home has a chance of hearing the news. No individual conversations were observed here.</p>
+    <p>For A and B, three links times 0.5 gives 1.5 expected hearings in round one. In round two, A has nine two-step routes and B has fourteen. Each contributes 0.5 × 0.5 = 0.25. The cumulative scores are 3.75 for A and 5 for B.</p>
+    <p>We use the formula in <a href="https://doi.org/10.1093/restud/rdz008">Section 3.1.2</a>. For each round from 1 to <i>T</i>, we sum the source row of the corresponding power of the weighted network matrix. We then add those round totals. The authors use their own network-based parameters for the survey analysis.</p>
+  </details>
+</section>
+<section class="wrap nomination" id="nominations">
+  <div>
+    <div class="kicker">The paper’s idea &nbsp; / &nbsp; Karnataka</div>
+    <h2>Could you spot a good messenger <em>without the map?</em></h2>
+    <p>Suppose you keep hearing news that started with the same person. One day it reaches you through a cousin, another day through a neighbour. You may have a good sense of how far that person’s news travels, even if you have no idea whom they know.</p>
+    <p>The researchers asked villagers whom they would tell to get the word out about a local event. They call these nominees <b>“gossips”</b>.</p>
+    <p><b>Nearly three in four nominated households</b> were above their village’s median for diffusion centrality, the expected number of times people hear news from a given source. A simple question helped identify well-connected messengers without asking anyone to draw a network map.</p>
+  </div>
+  <aside>
+    <div class="kicker">Our calculation · 33 villages</div>
+    <h3>Who got at least one nomination?</h3>
+    <p>In a separate Karnataka survey, households above the village median were nearly three times as likely to be named as those at or below it.</p>
+    <div class="rate"><strong>5.52%</strong><span>Above the village median<small>178 of 3,225 households</small></span></div>
+    <div class="rate"><strong>1.88%</strong><span>At or below the median<small>61 of 3,241 households</small></span></div>
+    <p>Of the 239 households named, 178 were above the median. Yet most households above the median received no nominations.</p>
+    <details><summary>Where do these numbers come from?</summary>
+      <p>Our calculation uses the event question in the authors’ Karnataka network survey. We split households at their own village’s median diffusion centrality and pooled the counts across villages. These are descriptive shares, separate from the two randomized trials.</p>
+      <p>In <a href="https://doi.org/10.1093/restud/rdz008">Section 4.2.2, Table 7A, column 1</a>, the authors study the <i>number</i> of nominations. Diffusion centrality predicts more nominations even after accounting for the number of direct contacts. The <a href="https://github.com/arthd4/the-house-that-never-heard#nomination-survey">calculation and Stata commands</a> are in our project notes.</p>
+    </details>
+  </aside>
 </section>
 <section id="choice" class="wrap choice">
  <div class="intro">
-  <div class="kicker">The experiment &ensp; / &ensp; 521 villages</div>
+  <div class="kicker">The Haryana trial &ensp; / &ensp; 521 villages</div>
   <h2>Who would you<br> <em>tell first?</em></h2>
-  <p>Imagine you run the next camp. You can approach six people in each village to spread the word. How would you pick them to get the most children vaccinated?</p>
+  <p>Would those nominations make a difference in practice? Imagine you run the next camp. You can approach six people in each village to spread the word. How would you pick them to get the most children vaccinated?</p>
   <small>Choose a strategy to see how it did in Haryana.</small>
  </div>
  <div class="choices">
@@ -74,7 +105,7 @@
   <article class="summary">
    <div><div class="kicker">The paper in brief</div>
     <h2>Whose news <em>travels furthest?</em></h2>
-    <p>In both trials, the biggest estimated response came from asking villagers who was good at spreading news. The researchers called them “gossips”. Asking who people trusted, or going to respected elders, didn’t do as well on average.</p>
+    <p>In both trials, the biggest estimated response came from asking villagers who was good at spreading news. In Haryana, that strategy had a larger estimate than asking about trust. In Karnataka, it beat choosing respected elders.</p>
    </div>
    <div class="stats">
      <div><div class="kicker">Haryana · Vaccinations</div><strong>+4.90</strong><p>extra children vaccinated per village each month, on average, compared with random selection. That’s <b>about 27%</b> of the random group’s average of 18.11.</p></div>
@@ -170,7 +201,7 @@
 </section>
 </main>
 <footer><div class="closing"><h2>If another camp were tomorrow,<br><em>who would you tell first?</em></h2><a href="#choice">Choose again ↑</a></div>
-<div class="credits wrap"><div><b>Using Gossips to Spread Information</b><br>Abhijit Banerjee, Arun G. Chandrasekhar, Esther Duflo &amp; Matthew O. Jackson<br><i>The Review of Economic Studies</i> (2019) · Tables 1 and 3 · Figures 1 and 3</div>
+<div class="credits wrap"><div><b>Using Gossips to Spread Information</b><br>Abhijit Banerjee, Arun G. Chandrasekhar, Esther Duflo &amp; Matthew O. Jackson<br><i>The Review of Economic Studies</i> (2019) · Sections 3–4 · Tables 1, 3 and 7 · Figures 1 and 3</div>
 <div><a href="https://doi.org/10.1093/restud/rdz008">Read the paper ↗</a><a href="https://github.com/arthd4/empirical-methods-gossips">Stata replication ↗</a><a href="https://github.com/arthd4/the-house-that-never-heard">Website code ↗</a></div>
 <small>Field Notes · An Empirical Methods project. The family and village network are fictional. Artwork generated with AI.</small></div></footer>
 </body></html>

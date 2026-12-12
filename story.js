@@ -2,84 +2,115 @@
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 
-// A fixed, fictional network. Each home passes the news on once.
-const homes = [[19,21],[54,14],[78,12],[15,43],[46,44],[83,32],[90,57],[39,75],[15,82],[77,83]];
-const edges = [[0,1],[0,3],[1,2],[1,4],[2,5],[3,4],[3,8],[4,5],[4,7],[4,8],[5,6],[6,9],[7,8],[7,9]];
-const svg = $('#roads');
-let root = 0, wave = 0, playTimer, playing = false;
-const contacts = homes.map((_,i)=>edges.filter(e=>e.includes(i)).map(e=>e[0]+e[1]-i));
-const pins = homes.map(([x,y],i)=>{
-  const pin = document.createElement('button');
-  pin.className = 'pin';
-  pin.style.left = x+'%';
-  pin.style.top = y+'%';
-  pin.setAttribute('aria-label','Start at home '+(i+1));
-  pin.onclick = ()=>{ root=i; runNews(); };
+// Section 3.1.2, illustrated on an undirected teaching example.
+// Coordinates only locate markers. Social links alone determine the scores.
+const homes = [[14,14],[34,12],[52,14],[70,13],[89,14],
+  [12,38],[33,37],[50,35],[67,37],[89,39],
+  [13,61],[31,59],[50,61],[69,62],[88,61],
+  [12,85],[32,86],[51,85],[68,86],[89,85]];
+const edges = [[0,1],[0,5],[1,5],[1,2],[2,7],[2,3],[3,7],[3,4],[4,9],[5,6],[5,10],[6,11],[6,12],[7,8],[8,9],[8,13],[9,14],[10,11],[10,15],[10,16],[11,12],[11,15],[11,16],[12,13],[12,17],[12,18],[13,14],[13,16],[13,18],[14,19],[17,18],[18,19]];
+const svg = $('#roads'), chance=.5, maxRounds=3;
+let root=7, wave=0, playTimer, playing=false;
+const contacts=homes.map((_,i)=>edges.filter(e=>e.includes(i)).map(e=>e[0]+e[1]-i));
+const nameOf=i=>i===7?'A':i===16?'B':String(i+1);
+const pins=homes.map(([x,y],i)=>{
+  const pin=document.createElement('button');
+  pin.className='pin';
+  pin.style.left=x+'%';pin.style.top=y+'%';
+  pin.setAttribute('aria-label','Start at home '+nameOf(i));
+  if(i===7 || i===16) pin.dataset.letter=nameOf(i);
+  pin.onclick=()=>chooseHome(i);
   $('#map').append(pin);
   return pin;
 });
-function send(round, animate=false) {
-  wave=round;
-  const heard = homes.map(()=>Infinity);
-  heard[root]=0;
-  const routes=[];
-  for(let k=1;k<=round;k++) {
-    for(let i=0;i<homes.length;i++) {
-      if(heard[i]!==k-1) continue;
-      for(const j of contacts[i]) if(heard[j]>k) {
-        heard[j]=k;
-        routes.push([i,j,k]);
+
+// Start with a unit row vector. Each step multiplies by W = 0.5 × adjacency.
+// Sum every hearing, including paths returning to an earlier household.
+function diffusion(source,rounds){
+  let flow=homes.map((_,i)=>Number(i===source));
+  const totals=homes.map(()=>0), paths=[];
+  for(let t=1;t<=rounds;t++){
+    const next=homes.map(()=>0);
+    flow.forEach((amount,i)=>{
+      if(!amount)return;
+      for(const j of contacts[i]){
+        next[j]+=amount*chance;
+        paths.push({i,j,t});
       }
-    }
+    });
+    next.forEach((amount,i)=>totals[i]+=amount);
+    flow=next;
   }
+  return {totals,paths,score:totals.reduce((sum,x)=>sum+x,0)};
+}
+function line(i,j,kind){
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  const [x,y]=homes[i],[u,v]=homes[j];
+  const dx=(u-x)*9, dy=(v-y)*6;
+  path.setAttribute('d','M'+x*9+','+y*6+' q'+(dx*.5+dy*.1)+','+(dy*.5-dx*.1)+' '+dx+','+dy);
+  path.setAttribute('pathLength','1');
+  path.setAttribute('class',kind);
+  svg.append(path);
+}
+function send(round,animate=false){
+  wave=round;
+  const {totals,paths,score}=diffusion(root,round);
   svg.replaceChildren();
-  for(const [i,j,k] of routes) {
-    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-    const [ax,ay]=homes[i], [bx,by]=homes[j];
-    path.setAttribute('d','M'+ax*9+','+ay*6+' Q'+((ax+bx)*4.5)+','+((ay+by)*3-50)+' '+bx*9+','+by*6);
-    path.setAttribute('pathLength','1');
-    if(animate && k===round) path.classList.add('travelling');
-    svg.append(path);
-  }
+  const routes=new Map();
+  for(const path of paths)routes.set(path.i+'-'+path.j,path);
+  for(const {i,j,t} of routes.values()) line(i,j,t===round?(animate?'travelling':'current'):'earlier');
+  const fresh=new Set(paths.filter(p=>p.t===round).map(p=>p.j));
   pins.forEach((pin,i)=>{
-    pin.className='pin '+(i===root?'first':heard[i]<=round?'lit':'')+(animate&&heard[i]===round?' arrive':'');
+    pin.className='pin '+(i===root?'first':totals[i]>0?'lit':'')+(animate && i!==root && fresh.has(i)?' arrive':'');
     pin.setAttribute('aria-pressed',String(i===root));
+    pin.title='Home '+nameOf(i)+' · '+contacts[i].length+' contacts · '+totals[i]+' expected hearings here';
   });
-  const count=heard.filter(k=>k<=round).length;
-  $('#places').textContent=(count===1?'One home':count+' homes')+'.';
+  all('[data-home]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.home===root)));
   $('#rounds').value=round;
   $('#roundText').textContent=round;
-  $('#reached').textContent=count+' of 10 homes reached. '+(wave===2?
-    (count===10?'Everyone heard in time. Try the outer houses.':'Try starting closer to the centre.'):
-    wave===1?'Now those neighbours can pass it on.':'The message starts at the coral marker.');
+  $('#startName').textContent='Home '+nameOf(root);
+  $('#friends').textContent=contacts[root].length+' direct contacts';
+  $('#score').textContent=score;
+  const a=diffusion(7,round).score,b=diffusion(16,round).score;
+  const context=[
+    'The message starts at the coral marker. Each link has a one-in-two chance of carrying it.',
+    'A and B are tied at 1.5 expected hearings. Each has three direct contacts.',
+    'A now scores '+a+' and B scores '+b+'. B’s contacts have more connections of their own.',
+    'After three rounds, A scores '+a+' and B scores '+b+'. The same home can hear the message more than once.'
+  ];
+  $('#reached').textContent=(root===7||root===16)?context[round]:
+    'Home '+nameOf(root)+' · '+score+' expected hearings so far. Compare A ('+a+') and B ('+b+') at the same round.';
 }
 function pauseNews(){
-  clearInterval(playTimer);
-  playing=false;
-  $('#play').textContent=wave===2?'↻ Replay':'▶ Play';
+  clearInterval(playTimer);playing=false;
+  $('#play').textContent=wave===maxRounds?'↻ Replay':'▶ Play';
 }
 function runNews(){
-  pauseNews();send(0);playing=true;
+  pauseNews();
+  if(wave===maxRounds)send(0);
+  playing=true;
   $('#play').textContent='Ⅱ Pause';
   playTimer=setInterval(()=>{
-    send(wave+1,true);
-    if(wave===2) pauseNews();
-  },1300);
+    send(wave+1,!reduced.matches);
+    if(wave===maxRounds)pauseNews();
+  },1450);
 }
-$('#play').onclick=()=>{
-  if(playing) return pauseNews();
-  if(wave===1){send(2,true);pauseNews();return;}
-  runNews();
-};
-$('#rounds').oninput=e=>{send(+e.target.value);pauseNews();};
-send(0);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function chooseHome(i){
+  enterMap.disconnect();pauseNews();root=i;
+  send(reduced.matches?maxRounds:0);pauseNews();
+  if(!reduced.matches)runNews();
+}
+$('#play').onclick=()=>{enterMap.disconnect();playing?pauseNews():runNews();};
+$('#rounds').oninput=e=>{enterMap.disconnect();send(+e.target.value);pauseNews();};
+all('[data-home]').forEach(b=>b.onclick=()=>chooseHome(+b.dataset.home));
+send(0);
 const enterMap=new IntersectionObserver(items=>{
   if(items[0].isIntersecting){
     enterMap.disconnect();
     if(!reduced.matches && wave===0 && !playing)runNews();
   }
-},{threshold:.6});
+},{threshold:.55});
 enterMap.observe($('#map'));
 
 // The horizontal position is the observed call count. Stack close points vertically.
