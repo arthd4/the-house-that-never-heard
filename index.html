@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091c2a">
+<title>The House That Never Heard · Field Notes</title>
+<meta name="description" content="If you want a whole village to hear the news, who should you tell first? Explore two randomized experiments in India.">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="assets/window.webp" as="image">
+<link rel="preload" href="assets/display.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="estimates.js"></script>
+<script defer src="story.js"></script>
+</head>
+<body>
+<a class="skip" href="#results">Skip to trial results</a>
+<header id="story" data-frame="0">
+  <div class="scenery" aria-hidden="true">
+    <div class="view"></div><div class="street"></div>
+    <div class="route"><svg viewBox="0 0 1000 454" preserveAspectRatio="none">
+    <path d="M72 218 Q210 52 410 267 T700 239" fill="none" stroke="#fff7ce" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 10"/>
+    <g fill="#ffc355" stroke="#142735" stroke-width="4"><circle cx="72" cy="218" r="9"/><circle cx="410" cy="267" r="9"/><circle cx="700" cy="239" r="9"/></g></svg></div>
+  </div>
+  <nav aria-label="Main">
+    <a class="brand" href="#story"><img alt="" src="mark.svg" width="43" height="43">Field Notes</a>
+    <div class="navlinks"><a href="#story">The story</a><a href="#results">Findings</a><a href="#questions">Test yourself</a></div>
+    <button id="audio" aria-pressed="false" aria-label="Play ambient birdsong"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="muted" d="m16 10 5 5m0-5-5 5"/><path class="playing" d="M16 9q3 3 0 6M19 5q6 7 0 14"/></svg><span>Sound off</span></button>
+  </nav>
+  <div class="scene">
+    <div aria-live="polite" aria-atomic="true" id="copy">
+      <div class="kicker location"><svg width="16" height="19" viewBox="0 0 18 21" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M16 8c0 5-7 11.5-7 11.5S2 13 2 8a7 7 0 1 1 14 0Z"/><circle cx="9" cy="8" r="2.5"/></svg>Haryana, India</div>
+      <h1>The House<br>That <em>Never <br>Heard</em></h1>
+      <p>Everyone seems to be heading to the vaccination camp. For the family at this window, the news has only just arrived.</p>
+    </div>
+    <div class="actions"><button class="primary" id="next"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 9 18 3v14l-8-6v6l-9-7 9-7Z"/></svg>Rewind to yesterday</button><a href="#results">See the results <span>↓</span></a></div>
+  </div>
+  <div class="lower"><div class="steps" aria-label="Story scenes"><button aria-label="Scene one, the window" aria-current="step">01</button><i></i><button aria-label="Scene two, the reminder">02</button><i></i><button aria-label="Scene three, the missing link">03</button></div>
+  <a class="scroll" href="#choice" aria-label="Scroll to choose a messenger">↓</a>
+  <span class="note">An imagined scene inspired by a real trial</span></div>
+</header>
+<main>
+<section id="choice" class="wrap choice">
+ <div class="intro">
+  <div class="kicker">The experiment &ensp; / &ensp; 521 villages</div>
+  <h2>Who would you<br> <em>tell first?</em></h2>
+  <p>Imagine you run the next camp. You can approach six people in each village to spread the word. How would you pick them to get the most children vaccinated?</p>
+  <small>Choose a strategy to see how it did in Haryana.</small>
+ </div>
+ <div class="choices">
+  <button data-pick="0"><b>A</b><span>Leave it to chance<small>Pick six households at random and ask their heads.</small></span></button>
+  <button data-pick="1"><b>B</b><span>Find the “gossips”<small>Ask whose news reaches the most people.</small></span></button>
+  <button data-pick="2"><b>C</b><span>Go with trust<small>Ask whose advice people tend to follow.</small></span></button>
+  <button data-pick="3"><b>D</b><span>Look for both<small>Ask who spreads news widely and is also trusted.</small></span></button>
+ </div>
+</section>
+<section id="results" tabindex="-1">
+ <div class="wrap">
+  <div id="verdict" hidden></div>
+  <article class="summary">
+   <div><div class="kicker">The paper in brief</div>
+    <h2>Ask the village who <em>spreads the word.</em></h2>
+    <p>Who is best at getting the word out? In both trials, the highest estimates came from asking villagers a simple question. Whose news reaches the most people? The researchers called the people they named “gossips”.</p>
+   </div>
+   <div class="stats">
+     <div><div class="kicker">Haryana <span>·</span> Vaccinations</div><strong>+4.90</strong><p>additional children per village per month received at least one vaccine compared with random selection. The data also allow for no gain.</p></div>
+     <div><div class="kicker">Karnataka <span>·</span> Phone raffle</div><strong>+4.87</strong><p>additional households per village called to enter a raffle compared with villages where respected elders spread the news. Here, the data rule out a zero difference at the 5% level.</p></div>
+   </div>
+  </article>
+  <div class="experiment"><h3>How did they test it?</h3><p>Researchers randomly assigned each village a way to choose messengers. In Haryana, they asked 17 households in each nomination village for names. Volunteers received a monthly text and a call about the camp and were asked to pass on the news. Nurses recorded vaccinations. In Karnataka, the researchers tracked calls to a raffle number. Both experiments measured what people did. Neither tells us exactly who heard the news.</p></div>
+  <div class="explore">
+   <div class="kicker">Explore the evidence</div>
+   <h2>How big was <em>the difference?</em></h2>
+   <div class="tools">
+    <label>Outcome<select id="outcome">
+     <optgroup label="Haryana · Vaccination camp">
+      <option value="h_nchildren">At least one vaccine</option><option value="h_shot_Penta1">Pentavalent · dose 1</option><option value="h_shot_Penta2">Pentavalent · dose 2</option><option value="h_shot_Penta3">Pentavalent · dose 3</option><option value="h_shot_Measles1">Measles · first dose</option>
+     </optgroup>
+     <optgroup label="Karnataka · Phone raffle"><option value="k_rf">Households calling</option></optgroup>
+    </select></label>
+    <label>Comparison<select id="comparison"><option value="gossip">Gossips vs. each alternative</option><option value="random">Each strategy vs. random</option></select></label>
+    <button id="reset">↺ &nbsp;Reset</button>
+   </div>
+   <div class="ledger">
+    <div class="ledgerhead"><h3 id="chartTitle"></h3><span id="n"></span></div>
+    <p id="units"></p>
+    <div id="chart" role="img" aria-describedby="read"></div>
+    <p id="read"><b>Read the chart</b> &nbsp; Each dot shows the estimated difference. The line shows its 95% confidence interval. If it includes zero, the data are consistent with no difference at the 5% level.</p>
+    <p id="takeaway" aria-live="polite"></p>
+    <table>
+     <caption>Behind the dots <small>Adjusted estimates</small></caption>
+     <thead><tr><th scope="col">Comparison</th><th scope="col">Estimate</th><th scope="col"><abbr title="Standard error">SE</abbr></th><th scope="col">95% interval</th><th scope="col">p-value</th></tr></thead>
+     <tbody></tbody>
+    </table>
+    <p id="source"></p>
+   </div>
+   <details><summary>Why can’t we declare a clear winner?</summary><p>For the number of children receiving any vaccine, the news-spreaders have the largest estimate. But the gaps against trusted people (+3.05) and trusted news-spreaders (+2.53) both have wide intervals that include zero. In Karnataka, the estimate against respected elders is more precise relative to its size. Elders and trusted advisers were tested in different states, with different outcomes.</p><p>The four individual vaccine outcomes overlap. A child can receive several vaccines. Looking at several tests also increases the chance of finding a small p-value by chance. The intervals here are for individual comparisons.</p></details>
+   <details><summary>What goes into the numbers?</summary><p><b>Haryana.</b> We compare villages served by the same primary health centre in the same year and month and account for incentive assignments. Outcomes are counts per village per month with a recorded camp. Fifteen records lack vaccine-specific outcomes. The pentavalent vaccine protects against five diseases, and the dose numbers mark successive doses.</p>
+   <p>We allow months in a village to be correlated. With the paper’s correction for village-clustered standard errors, the main estimate is 4.903 (SE 2.503, p = 0.051). Stata’s default correction counts the absorbed fixed effects differently (SE 2.958, p = 0.098). Both 95% intervals include zero.</p>
+   <p><b>Karnataka.</b> Three or five households started the news in each village. The model adjusts for the number of initial messengers and counts of nominees, using robust standard errors. The authors exclude one village where a messenger used posters. Including it lowers the estimate against random selection from 3.65 to 2.27. Recorded nominee counts also differ across groups, so we interpret the adjusted comparison with care.</p>
+   <p>We compare the strategy assigned to a village, even if a random draw happens to include a well-connected person. Direct comparisons use the estimated covariance between coefficients. All p-values are two-sided.</p></details>
+  </div>
+ </div>
+</section>
+<section id="questions" class="wrap">
+ <div class="kicker">Test yourself</div><h2>What can we <em>conclude?</em></h2>
+ <p>Try each question before opening the answer.</p>
+ <article><div class="kicker">01 &nbsp; / &nbsp; Interpretation</div><h3>The random group averaged 18.11 children per village per month. How large is a gain of 4.90? Can we rule out no gain at 5%?</h3>
+ <details><summary>Show answer</summary><p>Divide 4.90 by 18.11. The estimated gain is about 27% of the comparison mean, a sizeable difference if real. It is a change in a count, so it says nothing directly about percentage points of vaccination coverage. The 95% interval runs from −0.015 to 9.820 and includes zero (p = 0.051). We cannot reject zero at 5%, which still leaves room for a substantial effect.</p></details></article>
+ <article><div class="kicker">02 &nbsp; / &nbsp; Model choice</div><h3>We observe the same villages over time. Could we add village fixed effects and still estimate the effect of the assigned strategy? Where should we cluster?</h3>
+ <details><summary>Show answer</summary><p>Each village keeps its strategy. Subtracting that village’s own mean makes every strategy indicator zero in every month, so village fixed effects absorb the treatment. Health-centre-by-month comparisons preserve variation across villages. Cluster by village because the assignment is shared across its months and local shocks can persist.</p></details></article>
+ <article><div class="kicker">03 &nbsp; / &nbsp; Identification</div><h3>Suppose news crosses village boundaries. Random-selection villages gain two extra vaccinations each month from neighbours, while gossip villages gain none. What happens to the estimated gap? How would you test for this?</h3>
+ <details><summary>Show answer</summary><p>This violates the assumption that one village’s assignment leaves other villages unaffected. Raising the comparison outcome by two reduces the gap by two. Under the stated scenario, a measured 4.90 corresponds to 6.90 without spillovers. If both groups benefited equally, the gap would be unchanged.</p><p>Map links before assignment. Randomly vary the share of villages assigned to news-spreaders across areas, then compare random-selection villages facing different shares. Keep areas far enough apart to limit spillovers between them and account for area-level assignment in the inference.</p></details></article>
+</section>
+</main>
+<footer><div class="closing"><h2>If another camp were tomorrow,<br><em>who would you tell first?</em></h2><a href="#choice">Choose again ↑</a></div>
+<div class="credits wrap"><div><b>Using Gossips to Spread Information</b><br>Abhijit Banerjee, Arun G. Chandrasekhar, Esther Duflo &amp; Matthew O. Jackson<br><i>The Review of Economic Studies</i> (2019) · Tables 1 and 3</div>
+<div><a href="https://doi.org/10.1093/restud/rdz008">Read the paper ↗</a><a href="https://github.com/arthd4/empirical-methods-gossips">Stata replication ↗</a><a href="https://github.com/arthd4/the-house-that-never-heard">Website code ↗</a></div>
+<small>Field Notes · An Empirical Methods project. The illustrated family and route are fictional. Artwork generated with AI.</small></div></footer>
+</body></html>
