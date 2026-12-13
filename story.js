@@ -56,6 +56,7 @@ function send(round,animate=false){
   wave=round;
   const {totals,paths,score}=diffusion(root,round);
   svg.replaceChildren();
+  for(const [i,j] of edges)line(i,j,'base');
   const routes=new Map();
   for(const path of paths)routes.set(path.i+'-'+path.j,path);
   for(const {i,j,t} of routes.values()) line(i,j,t===round?(animate?'travelling':'current'):'earlier');
@@ -205,33 +206,51 @@ function highlighter(n){
   });
   all('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.level===n)));
   $('#inspect').textContent=n<0?['Each dot is a village. Scroll to add the elders.','The furthest pink dot is at 34 calls.','Tap the blue dot at 109 calls.','Every village is shown. Move the slider to compare.'][current]:n===20?'16 gossip villages passed 20 calls. Only seven did in each other group.':'Coloured dots show villages above the cutoff.';
+  if(n>=0 && n!==20 && current===3){
+    const counts=groups.map(([,values])=>values.filter(x=>x>n).length);
+    const gap=100*(counts[2]/groups[2][1].length-counts[0]/groups[0][1].length);
+    $('#inspect').textContent=gap===0?'The two shares are equal.':Math.abs(gap)<.05?'Gossips and random are less than 0.05 percentage points apart.':(gap>0?'Gossips lead random':'Random leads gossips')+' by '+Math.abs(gap).toFixed(1)+' percentage points.';
+  }
 }
 cuts.oninput=()=>highlighter(+cuts.value);
 all('[data-level]').forEach(b=>b.onclick=()=>highlighter(+b.dataset.level));
 const chapters=all('[data-cut]');
-function advanceStory(){
-  const limit=window.innerWidth<=850 ? Math.min(window.innerHeight*.91,window.innerHeight*.50+100) : window.innerHeight*.5;
-  let stage=0;
-  chapters.forEach((el,i)=>{if(el.getBoundingClientRect().top<=limit)stage=i;});
-  if(stage===current)return;
-  current=stage;
-  chapters.forEach((el,i)=>el.classList.toggle('now',i===stage));
-  $('#spread').dataset.stage=stage;
-  $('#dotTotal').textContent=[68,131,201,201][stage]+' villages';
+const compact = matchMedia('(max-height:550px)');
+let reading=-1;
+function displayChapter(index){
+  if(index===reading)return;
+  reading=index;
+  current=Math.min(3,index);
+  chapters.forEach((el,i)=>el.classList.toggle('now',i===index));
+  $('#spread').dataset.stage=current;
+  $('#dotTotal').textContent=[68,131,201,201][current]+' villages';
   all('.group').forEach((g,i)=>{
-    g.classList.toggle('waiting',i>stage);
-    g.setAttribute('aria-hidden',String(i>stage));
-    g.classList.toggle('introduced',i===stage);
+    g.classList.toggle('waiting',i>current);
+    g.setAttribute('aria-hidden',String(i>current));
+    g.classList.toggle('introduced',i===current);
   });
-  all('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.step===stage)));
+  all('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.step===current)));
   stack();
-  highlighter(+chapters[stage].dataset.cut);
+  highlighter(+chapters[index].dataset.cut);
+}
+function advanceStory(){
+  if(compact.matches){displayChapter(Math.max(0,reading));return}
+  const limit=innerWidth<=850?Math.min(innerHeight*.86,Math.max(innerHeight*.74,$('.dots').offsetHeight+innerHeight*.12)):innerHeight*.5;
+  let index=0;
+  chapters.forEach((el,i)=>{if(el.getBoundingClientRect().top<=limit)index=i});
+  displayChapter(index);
 }
 all('.jump,[data-step]').forEach(el=>el.onclick=()=>{
   const i=+(el.dataset.to??el.dataset.step);
-  const offset=window.innerWidth<=850?Math.min(window.innerHeight*.8,window.innerHeight*.5+40):window.innerHeight*.17;
+  if(compact.matches){
+    displayChapter(i);
+    $('#spread').scrollIntoView({behavior:'instant'});
+    return;
+  }
+  const offset=innerWidth<=850?Math.min(innerHeight*.70,$('.dots').offsetHeight):innerHeight*.17;
   window.scrollBy({top:chapters[i].getBoundingClientRect().top-offset,behavior:reduced.matches?'instant':'smooth'});
 });
+window.addEventListener('resize',advanceStory);
 window.addEventListener('scroll',advanceStory,{passive:true});
 advanceStory();
 
@@ -281,7 +300,7 @@ function render() {
   const points = rows[0][1];
   const ticks = raffle ? [-6,-3,0,3,6,9,12] : main ? [-3,0,3,6,9,12] : [-1,0,1,2,3];
   const pos = x => 100*(x-ticks[0])/(ticks.at(-1)-ticks[0]);
-  const unit = raffle ? 'households calling per village' : 'children vaccinated per village per month';
+  const unit = raffle ? 'households calling per village' : main ? 'children vaccinated per village per month' : 'children receiving this dose per village per month';
   $('#chartTitle').textContent = (raffle?'Karnataka':'Haryana')+' · '+outcome.selectedOptions[0].text;
   $('#units').textContent = 'Difference in '+unit+'. Positive values favour the first group.';
   $('#n').textContent = raffle ? '212 villages' : '521 villages · '+points.N.toLocaleString('en-US')+' village-months';
@@ -325,7 +344,7 @@ function render() {
   all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===key)));
   let text;
   if(raffle) text = direct ?
-    'Gossips brought in an estimated 4.87 more households than elders. That interval lies above zero. The smaller gap against random selection, 3.65, is less precise and includes zero.' :
+    'Gossips brought in an estimated 4.87 more households than elders. That interval lies above zero. Against random selection, the estimate is 3.65 and its interval includes zero.' :
     'Gossips rank above random selection and elders rank below it. Both intervals include zero. Switch the comparison to test gossips against elders directly.';
   else {
     text = 'Starting with gossips brought an estimated '+fixed(points.b,2)+' extra '+unit+'. That’s '+Math.round(100*points.b/mean[key])+'% of the random-group average of '+mean[key].toFixed(2)+'. ';
@@ -342,20 +361,6 @@ function reset() {
   outcome.selectedIndex = comparison.selectedIndex = 0;
   render();
 }
-$('#reset').onclick = () => {reset(); $('#verdict').hidden=true; all('[data-pick]').forEach(b=>b.setAttribute('aria-pressed','false'));};
-const feedback = [
- 'You chose a random draw. It sets the benchmark. The group averaged 18.11 children vaccinated per village per month.',
- 'You chose the news-spreaders. Their estimate was the largest, about five additional children vaccinated per village each month compared with a random draw.',
- 'You chose trust. Trusted advisers came in 1.85 children above random selection per village per month. The estimate for news-spreaders was 3.05 higher, but the difference is uncertain.',
- 'You chose reach and trust. This group came in 2.38 children above random selection per village per month. The estimate for news-spreaders alone was 2.53 higher, but the difference is uncertain.'
-];
-all('[data-pick]').forEach((button,i) => button.onclick = () => {
-  all('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-  reset();
-  $('#verdict').innerHTML = '<b>Your prediction · Haryana</b><br>'+feedback[i]+' &nbsp; <a href="#choice">Try again ↑</a>';
-  $('#verdict').hidden = false;
-  location.hash = 'results';
-  $('#results').focus({preventScroll:true});
-});
+$('#reset').onclick=reset;
 all('#questions details').forEach(el => el.ontoggle = () => el.querySelector('summary').textContent = el.open ? 'Hide answer' : 'Show answer');
 render();

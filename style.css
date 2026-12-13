@@ -13,7 +13,7 @@ h1,h2,h3,.brand,.choices span,.stats strong,caption{font:normal 1em/1.03 Fraunce
 header{background:#051338;color:var(--cream);position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:max(690px,100svh);overflow:hidden}
 .scenery,.view,.scenery:after{position:absolute;inset:0}
 .scenery{z-index:-1}
-.view{background:url(assets/window.webp?v=2) no-repeat right center / 100% 100%;transition:opacity .65s}
+.view{background:url(rooftops.webp) no-repeat right center / 100% 100%;transition:opacity .65s}
 .scenery:after{content:"";background:linear-gradient(#04131eed,transparent 19%,transparent 76%,#041722ce),linear-gradient(90deg,#071b2b33 34%,transparent 51%)}
 nav,.lower,.navlinks,.actions,.brand,.location,.steps,#audio,.primary,.tools,.ledgerhead,.credits,.scroll{display:flex;align-items:center}
 nav,.lower{justify-content:space-between;margin:0 4.7vw;position:relative}
@@ -109,7 +109,7 @@ details p{margin-bottom:20px;max-width:850px}
 #questions summary{justify-content:start;color:var(--blue);padding:14px 0 0}
 #questions details[open] summary{margin-bottom:15px}
 footer{background:var(--ink);color:var(--cream)}
-.closing{text-align:center;padding:110px 20px;background:linear-gradient(#06192690,#071927cd),url(assets/lane.webp?v=3) center/cover}
+.closing{text-align:center;padding:110px 20px;background:linear-gradient(#06192690,#071927cd),url(rooftops.webp) right center/cover}
 .closing h2{font-size:clamp(36px,4vw,60px);margin:0 0 30px}
 .closing a,.credits a{text-decoration:underline}
 .credits{padding:50px 0;justify-content:space-between;flex-wrap:wrap;color:#e5f1ff;gap:25px}
@@ -336,21 +336,6 @@ tbody tr{cursor:pointer}
 .modelNotes summary{color:var(--mint)}
 .modelNotes summary:after{color:inherit}
 .modelNotes p{font-size:16px}
-.nomination{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;padding:90px 0;border-bottom:1px solid var(--line)}
-.nomination h2{font-size:clamp(38px,4.4vw,62px)}
-.nomination aside{background:#edf4ff;border-radius:8px;padding:clamp(24px,3vw,42px);font-size:16px}
-.nomination h3{margin:16px 0}
-.nomination p+p{margin-top:18px}
-.nomination details{margin-top:18px;border-bottom:none}
-.nomination summary{padding:10px 0 0}
-.nomination details p{margin-top:12px}
-.rate{padding:14px 0;border-top:1px solid #ccd9ee;gap:20px}
-.rate strong{color:var(--blue);font-size:30px;width:99px}
-.rate span{font-weight:bold}
-.rate small{display:block;font-weight:normal;font-size:14px}
-.rate:first-of-type{margin-top:16px}
-.nomination aside>p:first-of-type{margin-bottom:18px}
-.rate+p{margin-top:8px}
 @media(max-width:1050px){.villageLayout{width:93%;grid-template-columns:34% 63%;column-gap:3%}.tally,.mapLabel{font-size:14px}.starters button{padding:10px 16px}}
 @media(max-width:850px){
  .nomination{display:block;padding:55px 0}.nomination aside{margin-top:28px}
