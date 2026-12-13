@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css?v=4">
 <script defer src="estimates.js?v=2"></script>
 <script defer src="story.js?v=5"></script>
-<link rel="stylesheet" href="heard.css?v=3">
+<link rel="stylesheet" href="heard.css?v=4">
 <script defer src="heard.js?v=2"></script>
 </head>
 <body>
@@ -302,7 +302,7 @@
   </div>
   <details><summary>Show worked answer</summary><div class="solution">
    <h4>a. False</h4>
-   <p>The median depends on the middle observations when villages are ranked by the number of calling households. Suppose 50 more households called in the village that already had the most callers. The mean would rise, while the median would stay at four. Equal medians are therefore consistent with different means.</p>
+   <p>Suppose 50 more households called in the village that already had the most callers. This changes the total without changing the middle of the distribution. The mean would rise, while the median would stay at four. Equal medians are therefore consistent with different means.</p>
    <h4>b. Uncertain</h4>
    <p>The percentages refer to <b>villages</b>. The share of villages with more than 20 calling households was over twice as high in the gossip group. A village with 21 calling households and one with 100 each count once in that calculation.</p>
    <p>To compare the probability that a <b>household</b> called, we would need the number of calling households and the total number of eligible households in each group.</p>
@@ -313,16 +313,16 @@
   <div class="prompt">
    <h3>Should a health centre switch from trusted advisers to gossips?</h3>
    <p>Suppose a health centre currently asks trusted advisers to announce vaccination camps. It is considering asking gossips instead.</p>
-   <p>In the Haryana regression, the dependent variable is the number of children who received at least one vaccine in a village in a month with a camp. Villages with randomly selected messengers form the reference group. The estimated coefficients are <b>4.90 for gossips</b> and <b>1.85 for trusted advisers</b>.</p>
+   <p>The outcome is the number of children vaccinated per village in a month with a camp. Relative to random selection, the estimated coefficients are <b>4.90 for gossips</b> and <b>1.85 for trusted advisers</b>.</p>
    <ol type="a">
-    <li>What is the estimated effect of the proposed change? Interpret your answer in the units of the dependent variable.</li>
+    <li>How many more children would you expect to be vaccinated per village in a month with a camp if the centre switched?</li>
     <li>State the null and alternative hypotheses for a two-sided test of whether the two strategies are equally effective. The standard error of the difference is 2.34. Can you reject the null at the 5% level? Use a critical value of 1.96.</li>
     <li>The health centre considers an increase of two children per village per camp month worthwhile. Does your answer to part (b) rule out an increase of this size?</li>
    </ol>
   </div>
   <details><summary>Show worked answer</summary><div class="solution">
    <h4>a. An estimated 3.05 additional children</h4>
-   <p>Both coefficients use random selection as the benchmark. The health centre already uses trusted advisers, so we subtract the coefficient for trusted advisers from the coefficient for gossips.</p>
+   <p>Both coefficients use random selection as the benchmark. Since the centre already uses trusted advisers, we subtract their coefficient from the gossip coefficient.</p>
    <p class="math">4.90 − 1.85 = <b>3.05</b></p>
    <p>We estimate that 3.05 more children per village would receive at least one vaccine in a month with a camp, on average.</p>
    <h4>b. We do not reject equality at 5%</h4>
@@ -337,32 +337,24 @@
   <div class="kicker">Question 3<small>Haryana · Table 2</small></div>
   <div class="prompt">
    <h3>Should we drop villages where a messenger declined?</h3>
-   <p>In Haryana, fieldworkers approached six people in each village. Some declined to participate. A researcher proposes keeping only villages where all six agreed, so that every village in the sample has the same number of messengers.</p>
-   <p><b>Consider the following hypothetical example.</b> Twenty villages are randomly assigned to the gossip strategy and twenty to random selection. In each group, ten villages have high demand for vaccination and ten have low demand. Under either strategy, 24 children are vaccinated in each high-demand village and 12 in each low-demand village.</p>
-   <p>The table shows the number of villages where all six people agreed to participate.</p>
-   <div class="sampleCounts" role="table" aria-label="Hypothetical number of villages where all six agreed">
-    <div role="row"><span role="columnheader">Strategy</span><span role="columnheader">High demand</span><span role="columnheader">Low demand</span><span role="columnheader">Total</span></div>
-    <div role="row"><span role="rowheader">Gossips</span><span role="cell">9</span><span role="cell">3</span><span role="cell">12</span></div>
-    <div role="row"><span role="rowheader">Random</span><span role="cell">6</span><span role="cell">6</span><span role="cell">12</span></div>
-   </div>
-   <p>Consider the regression <b>Y<sub>v</sub> = α + βG<sub>v</sub> + ε<sub>v</sub></b>, where Y<sub>v</sub> is the number of children vaccinated in village <i>v</i> and G<sub>v</sub> equals one for villages assigned to gossips and zero for those assigned to random selection.</p>
+   <p>In Haryana, some of the six people approached in each village declined to help. A researcher compares villages assigned to gossips with those assigned to random selection, keeping only villages where all six agreed.</p>
+   <p>Suppose that, after this restriction, <b>75%</b> of villages in the gossip group have high demand for vaccination, compared with <b>50%</b> in the random group. Assume that high demand raises the number of children vaccinated by 12 per village per camp month under either strategy. These figures are hypothetical.</p>
    <ol type="a">
-    <li>What is the OLS estimate of β using all 40 villages? What is it using only the 24 villages in the table?</li>
-    <li>The researcher argues that dropping eight villages from each group cannot introduce selection bias because the groups are still the same size. Do you agree? In your answer, refer to the zero conditional mean assumption.</li>
-    <li>Which sample would you use to advise a health centre that can choose whom to approach but cannot make people participate? Explain why.</li>
+    <li>The researcher argues that the comparison is causal because the original assignment was random. Do you agree? Explain which regression assumption is at risk.</li>
+    <li>Suppose the true effect of the messenger strategy is zero and the groups differ only in demand. What difference in average vaccinations would the researcher find?</li>
+    <li>Which villages would you include to estimate the effect of adopting the gossip strategy in practice? Why?</li>
    </ol>
   </div>
   <details><summary>Show worked answer</summary><div class="solution">
-   <h4>a. The estimate rises from zero to three children</h4>
-   <p>With a constant and one binary regressor, the OLS slope is the difference in group means. Subtract the random group’s mean from the gossip group’s mean.</p>
-   <p><b>All villages.</b> Each group has ten villages of each type, so both means are (24 + 12) ÷ 2 = 18. The estimated coefficient is <b>18 − 18 = 0</b>.</p>
-   <p><b>Villages where all six agreed.</b> We now have to weight each outcome by the number of villages of that type.</p>
-   <p class="math">Gossips &ensp; (9 × 24 + 3 × 12) ÷ 12 = 21<br>Random &ensp; (6 × 24 + 6 × 12) ÷ 12 = 18<br>Estimated coefficient &ensp; 21 − 18 = <b>3</b></p>
-   <h4>b. The remaining groups differ in demand</h4>
-   <p>No. Both groups lost eight villages, but high-demand villages now make up <b>9 of 12</b> gossip villages and only <b>6 of 12</b> random villages. High demand raises vaccinations under either strategy.</p>
-   <p>Demand is omitted from the regression. In the restricted sample, knowing the assignment tells us something about demand and therefore about the error term. The zero conditional mean assumption, E(ε<sub>v</sub> | G<sub>v</sub>) = 0, fails for the causal model. This creates an upward bias even though the true effect is zero.</p>
-   <h4>c. Use all 40 villages</h4>
-   <p>Compare villages according to the strategy they were assigned. This gives the health centre the effect of choosing a recruitment strategy, including any refusals that follow. This is the intention-to-treat effect.</p>
+   <h4>a. Random assignment alone is no longer enough</h4>
+   <p>No. The researcher selects villages based on a decision made <b>after assignment</b>. Among the villages that remain, demand is higher in the gossip group. Higher demand also raises vaccinations under either strategy.</p>
+   <p>Consider a regression of vaccinations on a constant and a gossip assignment indicator G. If we leave demand out, its effect enters the error term ε. Assignment now predicts part of that error, violating the zero conditional mean assumption, E(ε | G) = 0, for the causal model.</p>
+   <h4>b. The comparison overstates the effect by three children</h4>
+   <p>The share of high-demand villages is 25 percentage points higher in the gossip group. Each high-demand village vaccinates 12 more children than a low-demand village.</p>
+   <p class="math">(0.75 − 0.50) × 12 = <b>3</b></p>
+   <p>The researcher would find three more children vaccinated per village per camp month in the gossip group. In this example, the entire difference comes from demand.</p>
+   <h4>c. Keep all villages in the two original groups</h4>
+   <p>Compare villages according to the strategy they were assigned, including those where someone declined. A health centre can decide whom to approach, but it cannot guarantee that everyone agrees. The <b>intention-to-treat effect</b> captures the consequences of that decision, including refusals.</p>
   </div></details>
  </article>
  <a class="next" href="#againChoice">Revisit your original choice ↓</a>

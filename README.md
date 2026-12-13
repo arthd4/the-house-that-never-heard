@@ -35,7 +35,7 @@ Raffle thresholds are descriptive. Both the outcome and the comparison group mat
 
 1. The Karnataka question uses the Figure 1 sample. The shares are 16/70 and 7/68. The denominator is the number of villages in each group.
 2. The Haryana question uses Table 3A, column 5. In the replication output, use the h_nchildren rows w_gossip and w_trusted and their direct contrast diff_trusted. The latter gives the village-clustered standard error of the difference. The health centre’s decision threshold is hypothetical.
-3. Some of the people approached in Haryana declined to participate (Table 2). The 40 villages, the demand groups, the participation counts and the vaccination outcomes in the exercise are invented to illustrate sample selection. They are separate from the trial estimates.
+3. Some of the people approached in Haryana declined to participate (Table 2). The 75% and 50% demand shares and the difference of 12 children are hypothetical. They illustrate how restricting the sample after assignment can introduce selection bias.
 
 ## Nomination survey
 
