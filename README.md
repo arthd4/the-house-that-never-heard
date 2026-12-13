@@ -33,11 +33,9 @@ Raffle thresholds are descriptive. Both the outcome and the comparison group mat
 
 ## Worked questions
 
-1. Haryana, Table 3A, column 5. Use the village-clustered standard error and 520 degrees of freedom. The benchmark is the random group’s mean.
-2. Karnataka, Table 1A, column 1. Use the robust covariance between the two assignment coefficients. After the adjusted assignment regression, Stata gives it with `display el(e(V),1,2)` when gossip and elder are the first two regressors. The same contrast can be tested with `lincom gossip - elder`.
-3. Karnataka, Table 1A, columns 1–5. The first stages in the replication CSV are k_first_gossip and k_first_elder. Solve the two reduced-form equations using those first stages. The unrounded result matches k_iv. This calculation concerns messenger composition, while k_rf compares assignment rules.
-
-The recruitment examples use Sections 2.1–2.2 and Table 2 of the paper. The scenario about one versus three gossips is hypothetical.
+1. The Karnataka question uses the Figure 1 sample. The shares are 16/70 and 7/68. The denominator is the number of villages in each group.
+2. The Haryana question uses Table 3A, column 5. In the replication output, use the h_nchildren rows w_gossip and w_trusted and their direct contrast diff_trusted. The latter gives the village-clustered standard error of the difference. The health centre’s decision threshold is hypothetical.
+3. Some of the people approached in Haryana declined to participate (Table 2). The 40 villages, the demand groups, the participation counts and the vaccination outcomes in the exercise are invented to illustrate sample selection. They are separate from the trial estimates.
 
 ## Nomination survey
 
