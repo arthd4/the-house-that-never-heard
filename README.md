@@ -31,6 +31,14 @@ The survey animation shows one marker per household using aggregate counts and a
 
 Raffle thresholds are descriptive. Both the outcome and the comparison group matter. The adjusted difference against elders is 4.87 households (p = 0.032), and against random selection it is 3.65 (p = 0.192).
 
+## Worked questions
+
+1. Haryana, Table 3A, column 5. Use the village-clustered standard error and 520 degrees of freedom. The benchmark is the random group’s mean.
+2. Karnataka, Table 1A, column 1. Use the robust covariance between the two assignment coefficients. After the adjusted assignment regression, Stata gives it with `display el(e(V),1,2)` when gossip and elder are the first two regressors. The same contrast can be tested with `lincom gossip - elder`.
+3. Karnataka, Table 1A, columns 1–5. The first stages in the replication CSV are k_first_gossip and k_first_elder. Solve the two reduced-form equations using those first stages. The unrounded result matches k_iv. This calculation concerns messenger composition, while k_rf compares assignment rules.
+
+The recruitment examples use Sections 2.1–2.2 and Table 2 of the paper. The scenario about one versus three gossips is hypothetical.
+
 ## Nomination survey
 
 The descriptive shares in the section following the map are our own calculation on the authors’ separate survey of 6,466 households in 33 Karnataka villages. The outcome is at least one nomination to publicise a local event. For each village, we compare households above its median diffusion centrality with those at or below it. Pooling households gives 178/3,225 and 61/3,241. Looking only at households with a nomination gives 178/(178 + 61) = 74.48% above their village median. These shares are descriptive and are not reported as such in the paper. The final regression reproduces Table 7A, column 1, which uses counts, with standard errors clustered by village.

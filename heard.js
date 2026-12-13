@@ -27,7 +27,7 @@ const clamp = x=>Math.min(1,Math.max(0,x));
 const ease = x=>clamp(x)**2*(3-2*clamp(x));
 let lastProgress=-1;
 function transition(force=false){
-  const w=sky.clientWidth, h=sky.clientHeight, small=w<=850;
+  const w=sky.clientWidth, h=sky.clientHeight, small=w<=850 && !(w>=720 && innerHeight<=550);
   const ratio=clamp(1-$('#choice').getBoundingClientRect().top/(small ? h*1.1 : $('header').offsetHeight));
   const t=reduced.matches?Number(ratio>.54):ratio;
   if(!force && t===lastProgress)return;
@@ -70,7 +70,7 @@ requestAnimationFrame(pulse);
 // Prediction and trial comparisons stay in this tab only.
 const strategies=['a random draw','gossips','trusted advisers','trusted gossips'];
 const options=[null,'w_gossip','w_trusted','w_trustgossip'];
-const advice=['A random draw sets the benchmark.','You picked people known for getting the word out.','Trust could matter for a health decision.','You want people with both reach and trust.'];
+
 let original=null, pick=null;
 all('[data-pick]').forEach((button,i)=>{
   button.setAttribute('aria-pressed','false');
@@ -79,9 +79,9 @@ all('[data-pick]').forEach((button,i)=>{
     pick=i;
     all('[data-pick]').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
     $('#prediction').hidden=false;
-    $('#prediction').textContent=advice[i]+' Before we see the results, how does news travel?';
+    $('#prediction').textContent='Your pick · '+strategies[i];
     $('#verdict').hidden=false;
-    $('#verdict').textContent='You chose '+strategies[i]+'. Compare your choice with the other three strategies.';
+    $('#verdict').textContent='You chose '+strategies[i]+'. Select another strategy to see how the estimated number of children changes.';
     $('#remember').textContent='Your first choice was '+strategies[original]+'.';
     if(campTouched || campSeen)showCamp(i);
     location.hash='village';
@@ -165,7 +165,7 @@ function sampleNews(){
     }
   }
   const n=records.filter(x=>x.src===7).length;
-  $('#counts').textContent='Hearings in this run · A '+n+'   /   B '+(records.length-n);
+  $('#counts').textContent='Times heard here · A '+n+'   /   B '+(records.length-n);
   const list=$('#stories');
   list.replaceChildren();
   if(!records.length)list.textContent='No stories reached you this time.';
@@ -179,6 +179,8 @@ function sampleNews(){
   if(records.length>4)list.insertAdjacentHTML('beforeend','<small>+ '+(records.length-4)+' more hearings</small>');
 }
 function moveHome(j){
+  const label='Switch to home '+(j===2?12:3)+' →';
+  $('#retry').textContent=label;$('#swap').textContent=label;
   seat=j;resident.value=j;
   $('#ask').hidden=false;$('#answer').hidden=true;
   sampleNews();
@@ -194,7 +196,7 @@ inboxObserver.observe($('.inbox'));
 resident.onchange=()=>moveHome(+resident.value);
 $('#swap').onclick=$('#retry').onclick=()=>{
   moveHome(seat===2?11:2);
-  if(innerWidth<=850) $('.inbox').scrollIntoView({block:'center'});
+  if(innerWidth<=850) $('.inbox').scrollIntoView({block:'start'});
 };
 $('#again').onclick=()=>{trial++;moveHome(seat)};
 function reveal(vote){
@@ -215,9 +217,9 @@ function reveal(vote){
     svgItem(chart,'circle',{cx:x,cy:y,r:source?20:16,fill:source?'#091d3e':['#ff969e','#8feee1','#ccd3de'][type],stroke:'white'});
     svgItem(chart,'text',{x,y:y+6,'text-anchor':'middle',fill:source?'white':'#041932','font-size':17,'font-weight':'bold'},source?nameOf(j):['A','B','='][type]);
   });
-  $('#answerTitle').textContent=(vote==='B'?'You picked B. ':vote==='A'?'You picked A. ':'It can be hard to tell. ')+'B leads village-wide.';
-  $('#voteTotals').textContent='In expectation, '+tally[1]+' of the 18 other homes hear more from B, '+tally[0]+' from A and '+tally[2]+' hear both equally often. The ring marks your home.';
-  $('#local').textContent='Per story at home '+nameOf(seat)+', the expected counts are '+fromA[seat]+' from A and '+fromB[seat]+' from B. Across the village, A scores 7.25 and B scores 11.125.';
+  $('#answerTitle').textContent=(vote==='Tie'?'Hard to choose? ':'You chose '+vote+'. ')+(fromA[seat]>fromB[seat]?'A has the local advantage here.':fromA[seat]<fromB[seat]?'B has the local advantage here.':'Both have the same local score.');
+  $('#voteTotals').textContent='On average, '+tally[1]+' of the 18 other homes hear more from B, '+tally[0]+' from A and '+tally[2]+' hear both equally often. The ring marks your home.';
+  $('#local').textContent='At home '+nameOf(seat)+', the expected number of hearings per story is '+fromA[seat]+' for A and '+fromB[seat]+' for B. Across the whole village, B leads with 11.125 expected hearings to A’s 7.25.';
 }
 all('[data-vote]').forEach(b=>b.onclick=()=>reveal(b.dataset.vote));
 
@@ -281,6 +283,7 @@ function setSurvey(n){
   frame=requestAnimationFrame(animate);
 }
 function scrollSurvey(){
+
   if(shortScreen.matches){setSurvey(Math.max(0,phase));return}
   const threshold=mobile.matches?$('.surveyViz').offsetHeight+innerHeight*.14:innerHeight*.5;
   let s=0;
@@ -293,6 +296,11 @@ stepBtns.forEach((el,i)=>el.onclick=()=>{
   window.scrollBy({top:phases[i].getBoundingClientRect().top-offset,behavior:reduced.matches?'instant':'smooth'});
 });
 new ResizeObserver(fitSurvey).observe(survey);
+function surveyHint(){
+  $('.scrollHint').textContent=shortScreen.matches?'Use the four buttons':'Scroll or use the buttons';
+}
+shortScreen.addEventListener('change',surveyHint);
+surveyHint();
 fitSurvey();scrollSurvey();
 window.addEventListener('scroll',scrollSurvey,{passive:true});
 window.addEventListener('resize',scrollSurvey);

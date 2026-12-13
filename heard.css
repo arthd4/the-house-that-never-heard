@@ -1,26 +1,32 @@
 /* One sticky illustration sits behind two consecutive scenes. */
-#story{--sky:max(700px,100svh);background:#061431;color:white;isolation:isolate}
-#sky{height:var(--sky);margin-bottom:calc(-1 * var(--sky));position:sticky;top:0;overflow:hidden;pointer-events:none;z-index:-1}
+#story{--sky:max(700px,100svh);background:#061431;color:white;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);overflow:clip}
+#sky,.openingCopy{grid-area:1/1;min-width:0}
+#sky{align-self:start}
+.openingCopy{position:relative;z-index:1}
+main,footer{position:relative;z-index:1}
+main{background:white}
+#village{position:relative;isolation:isolate}
+#sky{height:var(--sky);position:sticky;top:0;overflow:hidden;pointer-events:none;z-index:0}
 #sky svg,#sky:after{width:100%;height:100%;position:absolute;inset:0}
 #sky:after{content:"";background:linear-gradient(90deg,#05132df0 0%,#041429df 27%,#0617399e 40%,transparent 59%),linear-gradient(#011425cf,transparent 20%,transparent 80%,#04152dd9)}
 #trace,#mapnote{z-index:1;opacity:0}
 #signal{filter:drop-shadow(0 0 6px #ff758a)}
 #mapnote{position:absolute;bottom:6%;right:5%;font-size:14px;color:#d2f6f4}
-#story header{background:none;min-height:var(--sky);overflow:visible}
+#story header{background:none;min-height:var(--sky);overflow:visible;padding-bottom:clamp(40px,6vh,90px)}
 h1{font-size:clamp(74px,min(8.5vw,13vh),165px);line-height:.93;margin:.19em 0 .13em}
 .subtitle{font:clamp(24px,2.2vw,40px) Fraunces,Georgia,serif;letter-spacing:-.035em;margin-bottom:1em}
 .scene p{max-width:22em}
 .scene p b{display:block;margin-top:6px}
-#choice{min-height:var(--sky);padding:50px var(--edge);display:flex;align-items:center;position:relative}
+#choice{min-height:var(--sky);padding:32px var(--edge);display:flex;align-items:center;position:relative}
 .decision{width:min(39vw,560px)}
 #choice h2{font-size:clamp(40px,4.2vw,69px)}
 #choice em,#choice .kicker,#choice button:hover span,#choice button[aria-pressed=true] span,#prediction{color:var(--mint)}
 .choices{margin:22px 0}
-.choices button{color:white;border-color:#a6cce366!important;padding:15px 0}
+.choices button{color:white;border-color:#a6cce366!important;padding:12px 0}
 .choices button:hover b,.choices button[aria-pressed=true] b{background:var(--mint);color:var(--ink)}
 .choices small{color:#d2e5f5;font-size:15px}
 .bypass{font-size:15px}
-#prediction{font-size:17px;margin-bottom:36px}
+#prediction{font-size:15px;margin:12px 0 0;color:#d6e9fb}
 #village,#camp{outline:none}
 #map{background:linear-gradient(#071731aa,#03102abe),url(rooftops.webp) right center/cover}
 #roads path.base{stroke:#d9e5ff;stroke-width:2;opacity:.34}
@@ -95,10 +101,10 @@ h1{font-size:clamp(74px,min(8.5vw,13vh),165px);line-height:.93;margin:.19em 0 .1
 }
 @media(max-width:850px){
  #story{--sky:max(820px,100svh)}
- #sky{height:calc(var(--sky)*.50);margin-bottom:calc(-.50 * var(--sky));top:0}
+ #sky{height:calc(var(--sky)*.50);top:0}
  #sky:after{background:linear-gradient(#041329b3,transparent 23%,transparent 66%,#061431)}
  #story header{background:linear-gradient(transparent 0 42%,#061431 49%)}
- .scene{top:44%}h1{font-size:clamp(56px,10vw,80px);margin:.17em 0}h1 br{display:none}h1 em:before{content:" "}
+ .scene{top:44%}h1{font-size:clamp(56px,10vw,80px);margin:.17em 0}h1 br{display:none}
  .subtitle{font-size:24px;margin:10px 0 14px}
  .scene p{max-width:32em}
  #choice{align-items:start;padding-top:calc(var(--sky)*.49);padding-bottom:40px;background:linear-gradient(transparent 0 calc(var(--sky)*.4),#061431 calc(var(--sky)*.49))}
@@ -122,7 +128,7 @@ h1{font-size:clamp(74px,min(8.5vw,13vh),165px);line-height:.93;margin:.19em 0 .1
  .subtitle{font-size:21px;margin-bottom:16px}
  .actions .primary{padding:12px 15px}
  .actions a{font-size:14px}.actions{gap:16px}
- .lower{height:60px}.lower .note{font-size:11px}
+ 
  #choice h2{font-size:37px}
  #listen,#camp,.surveyText{font-size:16px}
  #strategy button,#rethink button{padding:8px 10px;font-size:13px}
@@ -138,7 +144,7 @@ h1{font-size:clamp(74px,min(8.5vw,13vh),165px);line-height:.93;margin:.19em 0 .1
 @media(max-width:370px){
  .actions a{font-size:12px}.actions{gap:11px}
  .actions .primary{padding:10px 12px}
- .lower .note{font-size:10px}
+
  #surveyButtons button{padding:6px 9px}
 }
 @media(max-height:550px){
@@ -166,14 +172,187 @@ h1{font-size:clamp(74px,min(8.5vw,13vh),165px);line-height:.93;margin:.19em 0 .1
  #story header{background:linear-gradient(transparent 0 38%,#061431 47%,#061431 92%,transparent 100%)}
 }
 @media(max-height:550px) and (min-width:651px){
- #story{--sky:650px}#story header{min-height:650px}#story #sky{height:350px;margin-bottom:-350px}
+ #story{--sky:650px}#story header{min-height:650px}#story #sky{height:350px;}
  #story .scene{top:40%}#choice{padding-top:320px}
  .walk article:last-child{padding-bottom:15px}
 }
 @media(min-width:851px) and (max-height:550px){
- #story #sky{height:650px;margin-bottom:-650px}#choice{padding-top:36px}
+ #story #sky{height:650px;}#choice{padding-top:36px}
 }
 @media(min-width:851px) and (max-height:670px){
  .surveyViz{padding-top:2vh;top:2vh}
  #bigNum{font-size:40px}
 }
+
+/* Each chapter owns the background behind its copy. Keep the map, the
+   instructions and the result visible together on laptop screens. */
+#village{padding:clamp(25px,5svh,58px) 0 28px;border-top:1px solid #38516b}
+.villageLayout{width:min(90%,1260px);grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:5%;align-items:center}
+#village .villageText{position:relative;color:#f8fbff;background:#061431}
+#village h2{font-size:clamp(35px,min(4.1vw,6.6svh),56px);margin:.34em 0 .45em}
+#village .guide{font-weight:bold;color:#c3fff6;margin-top:16px}
+#village .starters{margin-top:18px;scroll-margin-top:15px}
+#village .mapKeys{gap:9px 17px;margin-top:18px;font-size:13px}
+#village .playground{width:min(100%,max(460px,calc(150svh - 420px)));justify-self:center}
+#village .playbar{margin-top:12px}
+#village .mapLabel{margin:0 0 9px}
+#village #reached{font-size:15px;min-height:3.3em}
+#village .tally{padding-top:7px;margin-top:10px}
+.netFoot{display:flex;align-items:center;justify-content:space-between;gap:32px;border-top:1px solid #ffffff38;padding-top:18px;margin-top:14px;color:#e1eaff;font-size:16px}
+.netFoot p{max-width:680px}
+.next{display:inline-block;color:#164e96;font-weight:bold;text-decoration:none;font-size:16px;border-bottom:1px solid currentColor;margin-top:22px;line-height:1.5;width:fit-content}
+.next:hover{text-decoration:underline}
+.netFoot .next,#listen .next{color:var(--mint);margin:0}
+.netFoot .next{flex-shrink:0}
+#listen .next{margin-bottom:24px}
+#listen .bridge{margin-bottom:13px}
+#story .decision .choices b{font:21px DM,sans-serif}
+#choice .decision p{font-size:17px;line-height:1.45}
+#story .primary,#story .actions a{white-space:nowrap}
+#mapnote{bottom:5%;font-size:14px;font-weight:bold;color:white}
+#results .routes{margin-top:24px}
+#results .routes a:first-child{color:#064c94}
+#camp #verdict{font-size:18px;font-weight:bold;padding-bottom:0;color:#184879}
+#camp .campGrid{margin-top:21px}
+.modelNotes{margin-top:22px}
+#village .modelNotes summary{font-size:16px;padding:13px 0}
+@media(min-width:851px) and (max-height:760px){
+ #story .scene{padding-top:15px;padding-bottom:18px}
+ #choice{padding:30px var(--edge)}
+ #choice h2{font-size:clamp(38px,3.6vw,52px)}
+ .choices{margin:15px 0}.choices button{padding:10px 0}
+ .choices span{font-size:23px}
+ #village .villageText p{font-size:16px}
+ #village .starters button{padding:9px 17px}
+ #village .mapKeys{margin-top:12px}
+ #village{padding-top:28px}
+ .netFoot{margin-top:6px;padding-top:14px;font-size:15px}
+}
+@media(min-width:851px) and (max-width:1050px){
+ #story .scene{width:44%}
+ #story .primary{font-size:13px;padding:13px 12px}
+ #village .mapKeys{font-size:12px;gap:8px}
+ #village .starters button{padding:9px 13px;font-size:15px}
+ #village .tally{font-size:13px}
+}
+@media(max-width:850px){
+ #story header{padding-bottom:0}
+ #story #mapnote{bottom:18%;font-size:12px}
+ #choice .decision{background:#061431}
+ #village .villageLayout{display:flex;gap:18px}
+ #village .playground{width:100%;max-width:575px;align-self:center}
+ #village .mapKeys{margin-top:12px;gap:8px 14px}
+ #village h2{font-size:clamp(32px,6vw,42px)}
+ #village .netFoot{display:block;margin-top:12px}
+ .netFoot .next{margin-top:12px}
+ #village .villageText p{font-size:16px}
+ #village .villageText .guide{margin-top:9px}
+ #village .mapLabel{font-size:13px}
+ #village .starters{margin-top:14px}
+ #village #reached{min-height:0}
+}
+@media(max-width:550px){
+ #story .primary{padding:12px 13px;gap:5px}
+ #story .actions a{font-size:13px}
+ #story .actions{gap:14px}
+ #story .scene{top:45%}
+ #choice .decision p,#camp #verdict{font-size:16px}
+ #village{padding-top:26px}
+ #village .mapKeys{font-size:12px;gap:10px}
+ #village .mapKeys span:before{width:8px;height:8px;margin-right:5px}
+ #village h2{margin:10px 0}
+ #village .mapLabel{font-size:12px}
+ #village .starters button{padding:9px 18px}
+ #village .tally{font-size:14px;gap:2px 6px}
+ #village .villageLayout{gap:16px}
+}
+@media(max-width:370px){
+ #story .actions a{font-size:12px}#story .actions{gap:10px}
+ #story .primary{padding:10px 9px}
+ #village .mapKeys{font-size:11px}
+ #village .mapLabel{font-size:11px}
+}
+@media(max-height:550px){
+ #story #sky{top:0}
+ #story .scene{top:40%}
+}
+
+#questions article{grid-template-columns:minmax(135px,21%) minmax(0,1fr);column-gap:4%;align-items:start}
+#questions .kicker small{display:block;margin-top:9px;color:#536379;letter-spacing:0;text-transform:none;font-weight:normal;font-size:14px}
+#questions .prompt{min-width:0}
+#questions article h3{font-size:clamp(26px,2.7vw,38px);line-height:1.13}
+.prompt p,.solution p{margin:14px 0;max-width:740px}
+.prompt ol{margin:15px 0 0;padding-left:22px}
+.prompt li{padding-left:6px;margin:9px 0;max-width:725px}
+.prompt li::marker{color:#2155ad;font-weight:bold}
+#questions summary{padding:10px 0 0;color:#174e93;gap:14px;font-size:17px}
+#questions .solution{padding:clamp(16px,2.5vw,32px);background:#f1f7fb;border-radius:8px;line-height:1.58;font-size:17px}
+.solution h4{margin:25px 0 8px;font-size:19px;color:#075e61}
+.solution h4:first-child{margin-top:0}.solution p:last-child{margin-bottom:0}
+.solution .math{font-variant-numeric:tabular-nums;padding:12px 16px;border-left:3px solid #138474;background:white;line-height:1.8;overflow-wrap:anywhere}
+.firstStage{background:#f3f7fb;font-size:16px;font-variant-numeric:tabular-nums;margin:18px 0}
+.firstStage>div{display:grid;grid-template-columns:1.3fr repeat(3,1fr);align-items:center;padding:10px 14px;border-bottom:1px solid #c3d4de;gap:6px}
+.firstStage>div:first-child{font-weight:bold;color:#0f4276}
+.firstStage span:not(:first-child){text-align:right}
+#village h2 em{display:block}
+#choice .decision .kicker{letter-spacing:.11em}
+#story h1 em,h2 em{word-spacing:.02em}
+@media(max-width:850px){
+ #questions article{display:block}
+ #questions article h3{margin-top:12px}
+ #questions .kicker small{margin:4px 0 10px}
+ .firstStage{font-size:14px}
+ #questions .solution{font-size:16px}
+}
+@media(max-width:550px){
+ #story header{min-height:max(655px,calc(var(--sky)*.45 + 330px))}
+ #story header{background:linear-gradient(transparent 0 38%,#061431 49%,#061431 92%,transparent)}
+ #story header .scene{top:calc(var(--sky)*.43)}
+ #story #mapnote{font-size:11px;bottom:18%}
+ #questions .prompt{font-size:16px}
+ #questions .solution{padding:15px}
+ .solution .math{padding:10px;font-size:15px}
+ .firstStage{font-size:13px}
+ .firstStage>div{grid-template-columns:minmax(78px,1.28fr) repeat(3,1fr);gap:4px;padding:9px 5px}
+}
+@media(min-width:720px) and (max-height:550px){
+ #story #sky{height:500px}#story{--sky:500px}
+ #story .scene{position:relative;top:auto;left:auto;width:44%;margin:auto 0 auto 5%;padding:0}
+ #story header{min-height:500px;background:none;padding-bottom:15px}
+ #sky:after{background:linear-gradient(90deg,#05132df0 0%,#041429df 27%,#0617399e 40%,transparent 59%)}
+ #story h1{font-size:57px}#story h1 br{display:inline}
+ #story .subtitle{font-size:21px;margin-bottom:10px}
+ #story .scene p{font-size:15px}
+ #story .actions{margin-top:16px;gap:14px}
+ #story .actions a{font-size:13px}#story .primary{padding:10px 12px;gap:5px}
+ #choice{padding:20px 4%;background:none}
+ #choice .decision{width:46%;background:none}
+ #choice h2{font-size:33px}#choice .decision p{font-size:14px}
+ .choices button{padding:6px 0;gap:10px}.choices{margin:12px 0}
+ .choices span{font-size:19px}.choices small{font-size:13px}
+ #story #mapnote{font-size:11px;bottom:12%;right:5%}
+ #village{padding-top:14px}
+ #village .villageLayout{display:grid;grid-template-columns:40% 56%;gap:4%;width:95%}
+ #village h2{font-size:28px;margin:9px 0}
+ #village .villageText p{font-size:14px;line-height:1.38}
+ #village .kicker{font-size:11px}
+ #village .villageText .guide{margin-top:9px}
+ #village .starters{margin-top:11px}
+ #village .starters button{font-size:14px;padding:7px 15px}
+ #village .mapKeys{font-size:11px;margin-top:10px;gap:8px}
+ #village .playground{width:min(100%,max(290px,calc(150svh - 240px)))}
+ #village .mapLabel,#village .tally{font-size:12px}
+ #village .tally strong{font-size:18px}
+ #village .playbar{margin-top:5px;font-size:13px;gap:8px}
+ #village #play{font-size:12px;padding:6px;min-width:74px}
+ #village #reached{font-size:13px;line-height:1.35}
+ #village .tally{margin-top:5px;padding-top:4px}
+}
+
+.lesson .field{margin-top:23px}
+.lesson .field summary{font-size:18px}
+.lesson .field p{font-size:16px}
+.lesson .field .sample{font-size:14px}
+#questions .prompt h3{line-height:1.17}
+#questions .prompt li{line-height:1.55}
+#questions .solution sub{line-height:0}

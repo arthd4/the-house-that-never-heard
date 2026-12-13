@@ -73,12 +73,17 @@ function send(round,animate=false){
   $('#friends').textContent=contacts[root].length+' direct contacts';
   $('#score').textContent=score;
   const a=diffusion(7,round).score,b=diffusion(16,round).score;
+  all('[data-home]').forEach(el=>{
+    const active=+el.dataset.home===root;
+    el.textContent=(active&&round===3?'Replay ':'Start at ')+nameOf(+el.dataset.home);
+  });
   const context=[
-    'The message starts at the coral marker. Each link has a one-in-two chance of carrying it.',
+    'Choose A or B to start. Each line connects two homes that can pass news to each other.',
     'A and B are tied at 1.5 expected hearings. Each has three direct contacts.',
     'A now scores '+a+' and B scores '+b+'. B’s contacts have more connections of their own.',
-    'After three rounds, A scores '+a+' and B scores '+b+'. The same home can hear the message more than once.'
+    'After three rounds, A scores '+a+' and B scores '+b+'. B’s contacts have more connections of their own.'
   ];
+  if(round===3 && root===7)context[3]='A scores '+a+'. Now start at B. Will the same number of contacts give the same score?';
   $('#reached').textContent=(root===7||root===16)?context[round]:
     'Home '+nameOf(root)+' · '+score+' expected hearings so far. Compare A ('+a+') and B ('+b+') at the same round.';
 }
@@ -98,22 +103,17 @@ function runNews(){
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function chooseHome(i){
-  enterMap.disconnect();pauseNews();root=i;
+  pauseNews();root=i;
   send(reduced.matches?maxRounds:0);pauseNews();
+  if(matchMedia('(max-width:719px), (max-width:850px) and (min-height:551px)').matches&&$('#map').getBoundingClientRect().bottom>innerHeight-80){
+    $('.starters').scrollIntoView({block:'start',behavior:'instant'});
+  }
   if(!reduced.matches)runNews();
 }
-$('#play').onclick=()=>{enterMap.disconnect();playing?pauseNews():runNews();};
-$('#rounds').oninput=e=>{enterMap.disconnect();send(+e.target.value);pauseNews();};
+$('#play').onclick=()=>{playing?pauseNews():runNews();};
+$('#rounds').oninput=e=>{send(+e.target.value);pauseNews();};
 all('[data-home]').forEach(b=>b.onclick=()=>chooseHome(+b.dataset.home));
 send(0);
-const enterMap=new IntersectionObserver(items=>{
-  if(items[0].isIntersecting){
-    enterMap.disconnect();
-    if(!reduced.matches && wave===0 && !playing)runNews();
-  }
-},{threshold:.55});
-enterMap.observe($('#map'));
-
 // The horizontal position is the observed call count. Stack close points vertically.
 const cuts=$('#cut'), bands=$('#bands'), dots=[], totals=[];
 const groups=['Random','Elders','Gossips'].map(name=>[name,calls[name]]);
@@ -205,7 +205,7 @@ function highlighter(n){
     totals[i].textContent=n<0?v.length+' villages':count+' / '+v.length+' · '+(100*count/v.length).toFixed(1)+'%';
   });
   all('[data-level]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.level===n)));
-  $('#inspect').textContent=n<0?['Each dot is a village. Scroll to add the elders.','The furthest pink dot is at 34 calls.','Tap the blue dot at 109 calls.','Every village is shown. Move the slider to compare.'][current]:n===20?'16 gossip villages passed 20 calls. Only seven did in each other group.':'Coloured dots show villages above the cutoff.';
+  $('#inspect').textContent=n<0?['Each dot is a village. Choose + Elders to add the second group.','The furthest pink dot is at 34 calls.','Tap the blue dot at 109 calls.','Every village is shown. Move the slider to compare.'][current]:n===20?'16 gossip villages passed 20 calls. Only seven did in each other group.':'Coloured dots show villages above the cutoff.';
   if(n>=0 && n!==20 && current===3){
     const counts=groups.map(([,values])=>values.filter(x=>x>n).length);
     const gap=100*(counts[2]/groups[2][1].length-counts[0]/groups[0][1].length);
@@ -362,5 +362,5 @@ function reset() {
   render();
 }
 $('#reset').onclick=reset;
-all('#questions details').forEach(el => el.ontoggle = () => el.querySelector('summary').textContent = el.open ? 'Hide answer' : 'Show answer');
+all('#questions details').forEach(el => el.ontoggle = () => el.querySelector('summary').textContent = el.open ? 'Hide worked answer' : 'Show worked answer');
 render();

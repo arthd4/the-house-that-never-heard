@@ -10,9 +10,9 @@
 <link rel="preload" href="rooftops.webp" as="image">
 <link rel="stylesheet" href="style.css?v=4">
 <script defer src="estimates.js?v=2"></script>
-<script defer src="story.js?v=4"></script>
-<link rel="stylesheet" href="heard.css?v=1">
-<script defer src="heard.js?v=1"></script>
+<script defer src="story.js?v=5"></script>
+<link rel="stylesheet" href="heard.css?v=2">
+<script defer src="heard.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#results">Skip to trial results</a>
@@ -23,8 +23,9 @@
    <path id="thread" d="M1366 175 C1340 161 1296 170 1289 202 S1240 248 1163 237 S1045 245 1051 265 C1055 279 1084 281 1070 300 S1008 309 976 302 Q919 291 896 316 L814 364 C726 373 679 439 710 467 S787 489 836 505 S880 538 862 554 S862 597 941 603 S1016 632 1045 641 Q1070 649 1060 623" fill="none"/>
    <g id="signal"><circle r="19" fill="#ffac9a" opacity=".35"/><circle r="7" fill="white"/></g>
   </svg>
-  <svg id="trace"></svg><div id="mapnote">Illustrative network · 20 homes</div>
+  <svg id="trace"></svg><div id="mapnote">Village preview · Each line connects two homes</div>
  </div>
+ <div class="openingCopy">
  <header>
   <nav aria-label="Main">
     <a class="brand" href="#story"><img alt="" src="mark.svg?v=2" width="43" height="43">Field Notes</a>
@@ -34,43 +35,42 @@
   <div class="scene">
     <div aria-live="polite" aria-atomic="true" id="copy">
       <div class="kicker location"><svg width="16" height="19" viewBox="0 0 18 21" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M16 8c0 5-7 11.5-7 11.5S2 13 2 8a7 7 0 1 1 14 0Z"/><circle cx="9" cy="8" r="2.5"/></svg>Haryana, India</div>
-      <h1>Have You<br><em>Heard?</em></h1>
+      <h1>Have You <br><em>Heard?</em></h1>
       <div class="subtitle">The Economics of Gossip</div>
       <p>A vaccination camp is coming to a village in India. You can ask just six people to spread the word. <b>Who would you tell first?</b></p>
     </div>
-    <div class="actions"><a class="primary" href="#choice">Pick your six <span>↓</span></a><a href="#results">See the findings <span>↘</span></a></div>
+    <div class="actions"><a class="primary" href="#choice">Choose a strategy <span>↓</span></a><a href="#results">See the findings <span>↘</span></a></div>
   </div>
-  <div class="lower"><span class="note">An illustrated story about two field experiments in India</span></div>
  </header>
  <section id="choice" aria-labelledby="decision">
   <div class="decision">
-   <div class="kicker">Your prediction &nbsp; / &nbsp; Haryana</div>
-   <h2 id="decision">How would you <em>choose?</em></h2>
-   <p>Your goal is to get the most children vaccinated. Which approach would you try?</p>
+   <div class="kicker">01 &nbsp; / &nbsp; Make a prediction</div>
+   <h2 id="decision">Who gets the <em>word out?</em></h2>
+   <p>Which strategy would get the most children vaccinated? Pick one. We’ll come back to your choice when we see the results from Haryana.</p>
    <div class="choices">
-    <button data-pick="0"><b>A</b><span>Draw at random<small>Pick six households at random and ask their heads.</small></span></button>
-    <button data-pick="1"><b>B</b><span>Find the “gossips”<small>Ask whose news reaches the most people.</small></span></button>
-    <button data-pick="2"><b>C</b><span>Go with trust<small>Ask whose advice people tend to follow.</small></span></button>
-    <button data-pick="3"><b>D</b><span>Look for both<small>Ask who spreads news widely and is also trusted.</small></span></button>
+    <button data-pick="0"><b aria-hidden="true">→</b><span>Draw at random<small>Pick six households at random and ask their heads.</small></span></button>
+    <button data-pick="1"><b aria-hidden="true">→</b><span>Find the “gossips”<small>Ask whose news reaches the most people.</small></span></button>
+    <button data-pick="2"><b aria-hidden="true">→</b><span>Go with trust<small>Ask whose advice people tend to follow.</small></span></button>
+    <button data-pick="3"><b aria-hidden="true">→</b><span>Look for both<small>Ask who spreads news widely and is also trusted.</small></span></button>
    </div>
-   <a href="#village" class="bypass">Explore the network first ↓</a>
+   <a href="#village" class="bypass">Skip to the village model ↓</a>
   </div>
  </section>
+ </div>
 </div>
 <main>
 <section id="village" tabindex="-1">
- <p class="wrap" id="prediction" hidden></p>
-
   <div class="wrap villageLayout">
     <div class="villageText">
-      <div class="kicker">A model you can try &nbsp; / &nbsp; §3.1.2</div>
+      <div class="kicker">02 &nbsp; / &nbsp; Follow a message</div>
+      <p id="prediction" hidden></p>
       <h2>Three contacts each. <em>Same reach?</em></h2>
-      <p>A and B each know three people. Economists call this count their <b>degree</b>. Whose news will people hear more often? Count every time someone hears it, even if they’ve heard it before.</p>
-      <p><b>Try A, then B.</b> Watch what happens once their contacts pass the news on. Their scores measure <b>diffusion centrality</b>, the expected total number of hearings. Try any other home, too.</p>
+      <p>A and B each know three people. Can one spread news further because of <b>who those people know?</b></p>
+      <p class="guide">Start at A, then try B. Compare their scores after three rounds.</p>
       <div class="starters" aria-label="Compare two starting households">
         <button data-home="7">Start at A</button><button data-home="16">Start at B</button>
       </div>
-      <div class="mapKeys"><span>Source</span><span>Possible recipient</span><span>Out of reach so far</span></div>
+      <div class="mapKeys"><span>Source</span><span>Can hear the news</span><span>Out of reach</span></div>
     </div>
     <div class="playground">
       <div class="mapLabel"><b>Fictional village</b><span>20 homes · 50% chance per link</span></div>
@@ -83,7 +83,12 @@
       <div id="reached" aria-live="polite"></div>
     </div>
   </div>
-  <details class="wrap modelNotes"><summary>What exactly are we counting?</summary>
+  <div class="wrap netFoot">
+   <p><b>How to read the score.</b> It counts how many times people are expected to hear the news, including repeats. Economists call this <b>diffusion centrality</b>.</p>
+   <a class="next" href="#listen">See it from one home ↓</a>
+  </div>
+  <details class="wrap modelNotes"><summary>How do we calculate the score?</summary>
+    <p>The number of direct contacts is a household’s <b>degree</b>. Each line between two homes is one link. In each round, someone who just heard the news has a 50% chance of passing it along each link.</p>
     <p>Imagine running the same exercise many times. Each time someone hears the message counts, even if they heard it earlier. The average total is the source’s <b>diffusion centrality</b> for the chosen number of rounds. The same person can hear the news twice, so a score of ten needn’t mean ten different people.</p>
     <p>These homes and connections are fictional. We chose a 50% chance of passing news along each link and a maximum of three rounds. The lines show possible routes, including routes back to the source. A lit home has a chance of hearing the news. No individual conversations were observed here.</p>
     <p>For A and B, three links times 0.5 gives 1.5 expected hearings in round one. In round two, A has nine two-step routes and B has fourteen. Each contributes 0.5 × 0.5 = 0.25. The cumulative scores are 3.75 for A and 5 for B.</p>
@@ -92,21 +97,21 @@
 </section>
 <section id="listen">
  <div class="wrap">
-  <div class="earIntro"><div class="kicker">Take a seat in the village &nbsp; / &nbsp; §§3.1.3–3.2</div>
-   <h2>What if you can’t <em>see the map?</em></h2>
-   <p>You know whose news reaches your house. Is that enough to tell whose news travels furthest? Listen from one home, then move across the village.</p></div>
+  <div class="earIntro"><div class="kicker">03 &nbsp; / &nbsp; Switch perspectives</div>
+   <h2>Would your neighbour <em>agree?</em></h2>
+   <p>Now hide the map. Each letter tells you who started a story that reached your home. Read the messages, then choose a messenger.</p></div>
   <div class="listening">
    <div class="inbox">
     <label for="resident">You live in</label> <select id="resident"></select>
     <div id="stories" aria-hidden="true"></div>
     <div id="counts" aria-live="polite"></div>
-    <button id="again">↻ Another round of news</button>
+    <button id="again">↻ Simulate new stories</button>
    </div>
    <div class="guess">
     <div id="ask">
-     <h3>Whose news do you think the whole village hears more often?</h3>
+     <h3>Who would you recommend from this home?</h3>
      <div class="pills"><button data-vote="A">A</button><button data-vote="B">B</button><button data-vote="Tie">Too close to tell</button></div>
-     <p>A and B each start eight fictional stories. A letter shows who started the story. Each can travel for three rounds, with a 50% chance per link. The same story can reach you twice.</p>
+     <p>A and B each start eight fictional stories. You can hear the same story more than once. Switch homes to see how a neighbour might answer.</p>
      <button id="swap">Try another home →</button>
     </div>
     <div id="answer" hidden>
@@ -118,17 +123,18 @@
    </div>
   </div>
   <p class="bridge">A neighbour’s view can be quite local. But when people repeatedly hear stories from different sources, their answers together can reveal who is well connected. The paper calls the listener’s perspective <b>network gossip</b>.</p>
-  <details><summary>What can a listener learn?</summary><p>One run shows chance transmissions. The map after your guess compares expected hearings over many runs from the same two sources. It leaves out A and B as listeners for the tally. The full diffusion scores still count every hearing, including returns to the source.</p><p>Theorem 1 predicts a positive association on average between what listeners hear and how central a source is. Individual listeners can rank sources differently. A majority need not pick the most central person. In Table 8 the authors find that people are more likely to nominate someone whose news the model predicts they hear more often.</p></details>
+  <a class="next" href="#nominations">See who villagers actually named ↓</a>
+  <details><summary>What can a listener learn?</summary><p>Sections 3.1.3 and 3.2 of the paper explain how people can learn from the news that reaches them. Here we use the same three rounds and 50% chance per link as in the map above.</p><p>One run shows chance transmissions. The map after your guess compares expected hearings over many runs from the same two sources. It leaves out A and B as listeners for the tally. The full diffusion scores still count every hearing, including returns to the source.</p><p>Theorem 1 predicts a positive association on average between what listeners hear and how central a source is. Individual listeners can rank sources differently. A majority need not pick the most central person. In Table 8 the authors find that people are more likely to nominate someone whose news the model predicts they hear more often.</p></details>
  </div>
 </section>
 <section id="nominations" class="wrap">
  <div class="surveyText">
-  <article><div class="kicker">Karnataka &nbsp; / &nbsp; Network survey</div><h2>Does the village <em>know?</em></h2>
-   <p>In a separate survey across 33 villages, researchers asked whom to tell to get the word out about a local event. They also mapped social connections.</p>
-   <p>Each dot represents one of the 6,466 households. The dots show counts, not locations.</p></article>
+  <article><div class="kicker">04 &nbsp; / &nbsp; Karnataka survey</div><h2>Who did villagers <em>name?</em></h2>
+   <p>In a survey of 33 villages in Karnataka, researchers asked who could publicise a local event. They also mapped social ties. Did the people named as “gossips” score highly on diffusion centrality?</p>
+   <p>Each dot is one household. <b class="scrollHint">Scroll or use the buttons</b> to see which households were named.</p></article>
   <article><h3>First, split each village in two.</h3><p>We compared households above their village’s median diffusion centrality with everyone at or below it. Then we pooled the groups across villages.</p><p><b>3,225</b> were above the median. <b>3,241</b> were at or below it.</p></article>
   <article><h3>Now keep only those named.</h3><p>Above the median, <b>178 of 3,225</b> households received at least one nomination (5.52%). At or below it, <b>61 of 3,241</b> did (1.88%).</p><p>That makes the first group nearly three times as likely to be named. Most households in both groups still received no nominations.</p></article>
-  <article><h3>Look at the names on the list.</h3><p>Of the 239 households named, <b>178 were above their village’s median.</b> Asking about good messengers helped identify well-connected households without having to map every relationship first.</p><p>Would asking for these names also change what families do?</p></article>
+  <article><h3>Look at the names on the list.</h3><p>Of the 239 households named, <b>178 were above their village’s median.</b> Asking about good messengers helped identify well-connected households without having to map every relationship first.</p><p>Could choosing messengers this way change what families do?</p><a href="#camp" class="next">Return to the vaccination camp ↓</a></article>
  </div>
  <figure class="surveyViz">
   <div class="kicker">Our calculation · 33 villages</div><strong id="bigNum">6,466</strong>
@@ -141,12 +147,12 @@
 <details class="wrap provenance"><summary>Where do the nomination figures come from?</summary><p>These are our descriptive calculations from the authors’ household data, separate from the two randomized trials. We count a household once if it received any event nomination. The last step changes the denominator to all named households.</p><p>In Section 4.2.2, Table 7A, column 1, the authors study the number of nominations. Diffusion centrality predicts more nominations even after accounting for direct contacts. See the <a href="https://github.com/arthd4/the-house-that-never-heard#nomination-survey">calculation and Stata commands</a>.</p></details>
 <section id="camp" tabindex="-1">
  <div class="wrap">
-  <div class="kicker">Haryana &nbsp; / &nbsp; 521 villages</div>
+  <div class="kicker">05 &nbsp; / &nbsp; Haryana trial · 521 villages</div>
   <h2>Can gossip get more children <em>vaccinated?</em></h2>
-  <div id="verdict" hidden></div>
+  <div id="verdict">Choose a strategy below to compare it with a random draw.</div>
   <div class="campGrid">
    <div>
-    <p>Each village was randomly assigned a way of choosing six messengers. In the three nomination groups, fieldworkers asked <b>17 randomly chosen households</b> and approached the six people named most often.</p>
+    <p>Researchers randomly assigned each village a way to choose six messengers. In the three nomination groups, fieldworkers asked <b>17 randomly chosen households</b> about reach, trust or both. They approached the six people named most often.</p>
     <p>Volunteers received a text and a phone call each month about the camp. They were asked to spread the word. Researchers counted children who received at least one vaccine.</p>
     <div class="pills" id="strategy" aria-label="Compare selection strategies"><button>Random</button><button>Gossips</button><button>Trusted</button><button>Both</button></div>
     <p id="campText" aria-live="polite"></p><button id="compareGossip">See how gossips did →</button>
@@ -168,33 +174,19 @@
    </figure>
   </div>
   <div class="precision">
-   <div><h3>How certain is the gain?</h3><p id="uncertainty"></p></div>
+   <div><h3>How precise is the estimate?</h3><p id="uncertainty"></p></div>
    <div id="campCI"><div id="ciPlot"><i></i><span></span><b></b></div><p id="ciText"></p></div>
   </div>
- </div>
-</section>
-<section id="results" tabindex="-1">
- <div class="wrap">
-  <article class="summary">
-   <div><div class="kicker">The paper in brief</div>
-    <h2>Who gets the <em>word out?</em></h2>
-    <p>Two experiments in India randomly assigned villages different ways of choosing messengers. In both, the highest estimated response came from asking villagers who spreads news well. The clearest difference was against respected elders in the raffle.</p>
-   </div>
-   <div class="stats">
-     <div><div class="kicker">Haryana · Vaccinations</div><strong>+4.90</strong><p>extra children vaccinated per village each month, on average, compared with random selection. That’s about 27% of the random group’s mean. The 95% interval includes zero.</p></div>
-     <div><div class="kicker">Karnataka · Phone raffle</div><strong>+4.87</strong><p>more households per village called when gossips spread the news instead of <b>respected elders</b>. The 95% interval runs from 0.44 to 9.30 more households.</p></div>
-   </div>
-  </article>
-  <div class="lesson"><h3>Would you have picked someone you trust?</h3><p>In Haryana, asking about reach alone gave a larger estimate than asking about trust or both qualities. Those differences are uncertain. In Karnataka, gossip villages also averaged an estimated 3.65 more households calling than villages with randomly chosen messengers, but that interval includes zero too.</p><p>Both trials measured action. Neither counted everyone who heard the news.</p><p class="routes"><a href="#camp">Compare messengers ↑</a><a href="#spread">Watch the raffle unfold ↓</a><a href="#evidence">Explore the estimates ↓</a></p></div>
+  <a class="next" href="#spread">Try a different setting — a phone raffle ↓</a>
  </div>
 </section>
 <section id="spread" class="wrap">
  <div class="walk">
-   <article data-cut="-1"><div class="kicker">Karnataka &nbsp; / &nbsp; The raffle</div>
-    <h2>Tell a few people <em>at random.</em></h2>
-    <p>In Karnataka, a free call could win you cash or a mobile phone. In the random group, researchers told three or five randomly chosen households. We count one call per participating household.</p>
-    <p>Each dot is a village. The farther right it sits, the more households called. The median was just <b>four calls</b>.</p>
-    <button class="jump" data-to="1">What about elders? ↓</button>
+   <article data-cut="-1"><div class="kicker">06 &nbsp; / &nbsp; Karnataka trial</div>
+    <h2>Who gets more <em>calls?</em></h2>
+    <p>A free call entered a household in a raffle for cash or a phone. Each village was randomly assigned a way to choose three or five messengers. Did it matter who spread the news?</p>
+    <p>These villages used a random draw. Each dot is a village. Further right means more households called. The median was <b>four calls</b>.</p>
+    <button class="jump" data-to="1">Add the elders ↓</button>
    </article>
    <article data-cut="-1"><div class="kicker">A different messenger</div>
     <h2>Would people listen to <em>elders?</em></h2>
@@ -206,18 +198,18 @@
     <h2>A tie at four. <em>Then a surprise.</em></h2>
     <p>The median for gossips was four calls, exactly the same as for random selection. But follow the blue dots out to the right.</p>
     <p>Three gossip villages beat the random group’s record of 58 calls. In one of them, <b>109 households</b> called.</p>
-    <button class="jump" data-to="3">Count the big responses ↓</button>
+    <button class="jump" data-to="3">Compare shares above a cutoff ↓</button>
    </article>
    <article data-cut="4"><div class="kicker">Change the cutoff</div><h2>What counts as <em>a success?</em></h2>
     <p>Start just above the median. More than four households called in 48.6% of gossip villages and 48.5% of random villages. Almost a tie.</p>
     <button class="jump" data-to="4">Move up to five ↓</button>
    </article>
    <article data-cut="5"><h3>One call changes the ranking.</h3><p>More than five households called in 48.5% of random villages and 41.4% of gossip villages. At ten, the random group still has a small lead.</p><button class="jump" data-to="5">Try ten ↓</button></article>
-   <article data-cut="10"><h3>Exactly 22 villages in each group.</h3><p>That works out to 32.4% for random and 31.4% for gossips. What happens when many more households respond?</p><button class="jump" data-to="6">Try twenty ↓</button></article>
+   <article data-cut="10"><h3>22 villages on each side.</h3><p>More than ten households called in 22 random villages and 22 gossip villages. That’s 32.4% and 31.4% respectively. What happens when many more households respond?</p><button class="jump" data-to="6">Try twenty ↓</button></article>
    <article data-cut="20"><div class="kicker">Large responses</div><h2>More than <em>twice as often.</em></h2>
     <p>More than 20 households called in <b>16 of 70</b> gossip villages (22.9%), versus 7 of 68 random villages (10.3%) and 7 of 63 elder villages (11.1%).</p>
     <p>Try 40 or choose your own cutoff. These are descriptive shares. The ranking depends on the threshold, and the largest responses matter for the average.</p>
-    <p class="sample">The chart follows the authors’ Figure 1 filter (201 villages). The regression below uses 212.</p>
+    <p class="sample">The chart follows the authors’ Figure 1 filter (201 villages). The regression uses 212.</p><a href="#results" class="next">Compare both experiments ↓</a>
    </article>
  </div>
  <figure class="dots">
@@ -230,11 +222,36 @@
    <figcaption>One dot per village. Figure 1 sample · 201 villages after the authors’ launch filter. The regression uses 212.</figcaption>
  </figure>
 </section>
+<section id="results" tabindex="-1">
+ <div class="wrap">
+  <article class="summary">
+   <div><div class="kicker">07 &nbsp; / &nbsp; The paper in brief</div>
+    <h2>What did <em>both trials</em> find?</h2>
+    <p>Who should spread an announcement? In two randomized experiments in India, the largest estimated response came from asking villagers who spreads news well. The authors call these nominees “gossips”. The strongest evidence came from comparing them with elders in the raffle.</p>
+   </div>
+   <div class="stats">
+     <div><div class="kicker">Haryana · Vaccinations</div><strong>+4.90</strong><p>extra children vaccinated per village each month, on average, compared with random selection. That’s about 27% of the random group’s mean of 18.11. The 95% interval includes zero, so we can’t rule out no gain.</p></div>
+     <div><div class="kicker">Karnataka · Phone raffle</div><strong>+4.87</strong><p>more households per village called when gossips spread the news instead of <b>respected elders</b>. The 95% interval runs from 0.44 to 9.30 more households.</p></div>
+   </div>
+  </article>
+  <div class="lesson"><h3>How much can we conclude?</h3>
+   <p>In Haryana, the estimate was higher for gossips than for trusted advisers or those named for both qualities. Neither gap was precise enough to establish a clear advantage. In Karnataka, choosing gossips instead of random messengers yielded an estimated 3.65 more calling households per village. That interval also includes zero.</p>
+   <p>Both trials measured what people did. Neither counted everyone who heard the news. A reminder might reach more people, or it might convince more of those who heard it to act.</p>
+   <details class="field"><summary>How would this work in the field?</summary>
+    <p>In Haryana, a fieldworker could ask who gets people talking about a fair or a street play. The question was about everyday news, even though the eventual message concerned vaccination. In the gossip group, the team approached the six most frequently named people.</p>
+    <p>Getting a name was only the first step. Of those approached, 16.5% declined in the gossip group and 18.6% declined in the random group. The authors found no statistically significant difference in the number of active messengers. Comparing villages by their assigned strategy keeps refusals in the picture.</p>
+    <p>In Karnataka, the team drew messengers at random from the relevant nomination list in the gossip and elder groups. These two studies used different recruitment rules as well as different outcomes.</p>
+    <p class="sample">Source · Banerjee et al. (2019), Sections 2.1 and 2.2, Table 2.</p>
+   </details>
+   <p class="routes"><a href="#evidence">Check the estimates ↓</a><a href="#camp">Revisit the camp ↑</a><a href="#spread">Revisit the raffle ↑</a></p>
+  </div>
+ </div>
+</section>
 <section id="evidence"><div class="wrap">
   <div class="explore">
-   <div class="kicker">Both experiments &nbsp; / &nbsp; Explore the estimates</div>
+   <div class="kicker">08 &nbsp; / &nbsp; Explore the estimates</div>
    <h2>How big was <em>the difference?</em></h2>
-   <p class="evidenceLead">In each of the 14 months in Figure 3, the estimated vaccination gap favoured gossips over random selection. Explore the pooled estimates below. Does the result depend on the dose or on whom you compare?</p>
+   <p class="evidenceLead">Pick an outcome, then change the comparison group. Select a line to find its exact estimate in the table. Which intervals cross zero?</p>
    <div class="shortcuts" aria-label="Explore outcomes"><button data-view="h_nchildren">Any vaccine</button><button data-view="h_shot_Measles1">Measles</button><button data-view="h_shot_Penta3">Third dose</button><button data-view="k_rf">Phone raffle</button></div>
    <div class="tools">
     <label>Outcome<select id="outcome">
@@ -250,7 +267,7 @@
     <div class="ledgerhead"><h3 id="chartTitle"></h3><span id="n"></span></div>
     <p id="units"></p>
     <div id="chart" role="group" aria-describedby="read"></div>
-    <div id="inspectRow" aria-live="polite"></div><p id="read"><b>Read the chart</b> &nbsp; Each dot shows the estimated difference. The line shows its 95% confidence interval. If it includes zero, the data are consistent with no difference at the 5% level.</p>
+    <div id="inspectRow" aria-live="polite"></div><p id="read"><b>Read the chart</b> &nbsp; Each dot shows an estimated difference. Its line marks the 95% confidence interval, a range of values consistent with the data under the model. If it includes zero, the data are consistent with no difference at the 5% level.</p>
     <p id="takeaway" aria-live="polite"></p>
     <table>
      <caption>Behind the dots <small>Adjusted estimates</small></caption>
@@ -259,31 +276,101 @@
     </table>
     <p id="source"></p>
    </div>
-   <details><summary>How much does trust add?</summary><p>For the number of children receiving any vaccine, the news-spreaders have the largest estimate. But the gaps against trusted people (+3.05) and trusted news-spreaders (+2.53) both have wide intervals that include zero. In Karnataka, the estimate against respected elders is more precise relative to its size. Elders and trusted advisers were tested in different states, with different outcomes.</p><p>The four individual vaccine outcomes overlap. A child can receive several vaccines. Looking at several tests also increases the chance of finding a small p-value by chance. The intervals here are for individual comparisons.</p></details>
-   <details><summary>What goes into the numbers?</summary><p><b>Haryana.</b> We compare villages served by the same primary health centre in the same year and month and account for incentive assignments. Outcomes are counts per village per month with a recorded camp. The 14 monthly estimates use the separate February 2017 to March 2018 figure file. The pooled estimates keep the authors’ full table sample, including 126 observations dated outside that window. Fifteen records lack vaccine-specific outcomes. The pentavalent vaccine protects against five diseases, and the dose numbers mark successive doses.</p>
+   <details><summary>How do the nomination strategies compare?</summary><p>For the number of children receiving any vaccine, the news-spreaders have the largest estimate. But the gaps against trusted people (+3.05) and trusted news-spreaders (+2.53) both have wide intervals that include zero. In Karnataka, the estimate against respected elders is more precise relative to its size. Elders and trusted advisers were tested in different states, with different outcomes.</p><p>The four dose-specific outcomes overlap. A child can receive several vaccines. Looking at several tests also increases the chance of finding a small p-value by chance. The intervals here are for individual comparisons.</p></details>
+   <details><summary>What goes into the numbers?</summary><p><b>Haryana.</b> We compare villages served by the same primary health centre in the same year and month and account for incentive assignments. Outcomes are counts per village per month with a recorded camp. The authors’ Figure 3 uses a separate monthly file covering February 2017 to March 2018. The pooled estimates keep the authors’ full Table 3 sample, including 126 observations dated outside that window. Fifteen records lack vaccine-specific outcomes. The pentavalent vaccine protects against five diseases, and the dose numbers mark successive doses.</p>
    <p>We allow outcomes in the same village to be correlated across months. With the paper’s correction for village-clustered standard errors, the main estimate is 4.903 (SE 2.503, p = 0.051). Stata’s default correction counts the absorbed fixed effects differently (SE 2.958, p = 0.098). Both 95% intervals include zero.</p>
-   <p><b>Karnataka.</b> Three or five households started the news in each village. The model adjusts for the assigned number of messengers, nomination counts and missing-count indicators, using robust standard errors. We use the authors’ 212-village regression sample. Recorded nominee counts also differ across groups, so we interpret the adjusted comparison with care.</p>
+   <p><b>Karnataka.</b> Three or five households started the news in each village. The model adjusts for the assigned number of messengers, nomination counts and missing-count indicators, using robust standard errors. The adjusted regression uses the authors’ 212 villages. Figure 1 applies an extra filter that excludes 11 villages where the authors report the experiment did not get started. This is why the chart and regression have different sample sizes. The recorded numbers of gossip nominees differ across groups. Without the controls, the estimated gossip advantage over random selection is 4.26 households instead of 3.65. Neither estimate rules out zero at 5%.</p>
    <p>We compare the strategy assigned to a village, even if a random draw happens to include a well-connected person. Direct comparisons use the estimated covariance between coefficients. All p-values are two-sided.</p></details>
   </div>
+  <a class="next" href="#questions">Test your interpretation ↓</a>
  </div>
 </section>
 <section id="questions" class="wrap">
- <div class="kicker">Test yourself</div><h2>What can we <em>conclude?</em></h2>
- <p>Try each question before opening the answer.</p>
- <article><div class="kicker">01 &nbsp; / &nbsp; Interpretation</div><h3>In Haryana, the random group averaged 18.11 children per village per month. How large is a gain of 4.90? Can we rule out no gain at 5%?</h3>
- <details><summary>Show answer</summary><p>Divide 4.90 by 18.11. The estimated gain is about 27% of the comparison mean, a sizeable difference if real. It is a change in a count, so it says nothing directly about percentage points of vaccination coverage. The 95% interval runs from −0.015 to 9.820 and includes zero (p = 0.051). We cannot reject zero at 5%, which still leaves room for a substantial effect.</p></details></article>
- <article><div class="kicker">02 &nbsp; / &nbsp; Model choice</div><h3>We observe the same villages over time. Could we add village fixed effects and still estimate the effect of the assigned strategy? Where should we cluster?</h3>
- <details><summary>Show answer</summary><p>Each village keeps its strategy. Subtracting that village’s own mean makes every strategy indicator zero in every month, so village fixed effects absorb the treatment. Health-centre-by-month comparisons preserve variation across villages. Cluster by village because the assignment is shared across its months and local shocks can persist.</p></details></article>
- <article><div class="kicker">03 &nbsp; / &nbsp; Identification</div><h3>Suppose news crosses village boundaries. Because of news from neighbours, two additional children receive at least one vaccine each month in every random-selection village. Gossip villages see no such gain. What happens to the estimated gap? How would you test for this?</h3>
- <details><summary>Show answer</summary><p>This violates the assumption that one village’s assignment leaves other villages unaffected. Raising the comparison outcome by two reduces the gap by two. Under the stated scenario, a measured 4.90 corresponds to 6.90 without spillovers. If both groups benefited equally, the gap would be unchanged.</p><p>Map links before assignment. Randomly vary the share of villages assigned to news-spreaders across areas, then compare random-selection villages facing different shares. Keep areas far enough apart to limit spillovers between them and account for area-level assignment in the inference.</p></details></article>
+ <div class="kicker">09 &nbsp; / &nbsp; Test yourself</div>
+ <h2>What can we <em>conclude?</em></h2>
+ <p>Try each question on paper, then open the worked answer. Each question gives you the figures you need. We use unrounded estimates for the final results.</p>
+ <article>
+  <div class="kicker">01 &nbsp; / &nbsp; Interpretation<small>Haryana · Table 3A</small></div>
+  <div class="prompt">
+   <h3>Could a large effect miss the 5% cutoff?</h3>
+   <p>In villages with randomly chosen messengers, an average of <b>18.11 children</b> received at least one vaccine in a month with a camp. The estimated difference for villages assigned to gossips was <b>4.90253</b>, with a village-clustered standard error of <b>2.50334</b>.</p>
+   <ol type="a"><li>Interpret the estimate in children and relative to the comparison mean. Is this a change in vaccination coverage?</li><li>Test for a difference at the 5% level and construct a 95% confidence interval. Use a two-sided critical value of 1.96454.</li><li>A policymaker concludes that changing messengers makes no difference. Do you agree?</li></ol>
+  </div>
+  <details><summary>Show worked answer</summary><div class="solution">
+   <h4>a. Put the estimate in context</h4>
+   <p>Compared with random selection, assigning a village to gossips was associated with an estimated <b>4.90 additional children vaccinated per village per camp month</b>, after adjustment.</p>
+   <p class="math">100 × 4.90253 ÷ 18.11 ≈ 27.1%</p>
+   <p>The gain is about 27% of the random group’s mean. To calculate a change in the share of eligible children vaccinated, we would also need the number eligible in each village.</p>
+   <h4>b. Test whether the gap is zero</h4>
+   <p>Let β be the adjusted difference between these strategies. Test H₀: β = 0 against H₁: β ≠ 0. Divide the estimated difference from zero by its standard error.</p>
+   <p class="math">t = (4.90253 − 0) ÷ 2.50334 ≈ 1.958</p>
+   <p>With 521 village clusters we use 520 degrees of freedom. The absolute t-statistic is just below 1.96454. The two-sided p-value is about 0.051, so we do not reject H₀ at 5%.</p>
+   <p class="math">95% interval = estimate ± critical value × SE<br>4.90253 ± 1.96454 × 2.50334<br>≈ [−0.015, 9.820]</p>
+   <h4>c. What can we tell the policymaker?</h4>
+   <p><b>The conclusion goes too far.</b> Zero lies inside the interval, but so does a gain of nine children. An increase of that size could matter a great deal. The estimate is too imprecise to rule out either possibility at 5%.</p>
+  </div></details>
+ </article>
+ <article>
+  <div class="kicker">02 &nbsp; / &nbsp; Hypothesis testing<small>Karnataka · Table 1A, column 1</small></div>
+  <div class="prompt">
+   <h3>Can two strategies differ even if neither differs significantly from random selection?</h3>
+   <p>In the same regression of households calling per village, both coefficients use random selection as the reference group. The estimate for gossips is <b>3.65144</b> (SE 2.78629). For elders it is <b>−1.21862</b> (SE 2.05342). The estimated covariance between the two coefficients is <b>3.46131</b>.</p>
+   <ol type="a"><li>Neither coefficient differs significantly from zero at 5%. Does it follow that the two strategies perform equally well?</li><li>State the null and alternative for comparing gossips with elders. Calculate the estimated gap, its standard error and the test statistic. Use a two-sided 5% critical value of 1.972.</li><li>Explain why the covariance matters here.</li></ol>
+  </div>
+  <details><summary>Show worked answer</summary><div class="solution">
+   <h4>a. Identify the right comparison</h4>
+   <p><b>No.</b> The two individual tests each compare a strategy with a random draw. Neither tests whether the two strategies differ from each other.</p>
+   <h4>b. Test the difference directly</h4>
+   <p>Let β<sub>G</sub> and β<sub>E</sub> be the gossip and elder coefficients. Test H₀: β<sub>G</sub> − β<sub>E</sub> = 0 against H₁: β<sub>G</sub> − β<sub>E</sub> ≠ 0. Subtract the elder estimate, keeping its negative sign.</p>
+   <p class="math">Gap = 3.65144 − (−1.21862) ≈ 4.870</p>
+   <p>The variance of a difference is the sum of the variances minus twice the covariance. Square the two standard errors to obtain the variances, then take the square root at the end.</p>
+   <p class="math">SE of gap = √(2.78629² + 2.05342² − 2 × 3.46131)<br>≈ √5.0573 ≈ 2.249<br>t = 4.870 ÷ 2.249 ≈ 2.166</p>
+   <p>Since 2.166 exceeds 1.972, we reject equality at 5% (p ≈ 0.032). An estimated <b>4.87 more households per village</b> called under the gossip strategy than under the elder strategy. The same calculation gives a 95% interval of about 0.44 to 9.30 households.</p>
+   <h4>c. Why can the direct test be more precise?</h4>
+   <p>Both estimates use the same random group. If that group happens to make more calls, both estimated differences tend to fall. Subtracting one difference from the other cancels the common benchmark. Ignoring the positive covariance would give an SE of about 3.46 and the wrong test decision.</p>
+  </div></details>
+ </article>
+ <article>
+  <div class="kicker">03 &nbsp; / &nbsp; Identification<small>Karnataka · Table 1A, columns 1–5</small></div>
+  <div class="prompt">
+   <h3>What exactly did the experiment randomize?</h3>
+   <p>A random draw can include a gossip. An elder can also be a gossip. Let <b>G</b> equal one if at least one actual messenger was a nominated gossip and zero otherwise. Define <b>E</b> the same way for elders.</p>
+   <p>The authors use assignment to the gossip and elder strategies as instruments for G and E. The following estimates compare each assignment with random selection, using the same controls. The first two columns show changes in probability. The last column shows the difference in calling households per village.</p>
+   <div class="firstStage" role="table" aria-label="Effects of assignment relative to random selection">
+    <div role="row"><span role="columnheader">Assignment</span><span role="columnheader">Change in G</span><span role="columnheader">Change in E</span><span role="columnheader">Calls</span></div>
+    <div role="row"><span role="rowheader">Gossips</span><span role="cell">+0.644</span><span role="cell">+0.328</span><span role="cell">+3.651</span></div>
+    <div role="row"><span role="rowheader">Elders</span><span role="cell">+0.230</span><span role="cell">+0.842</span><span role="cell">−1.219</span></div>
+   </div>
+   <ol type="a"><li>Interpret 0.644. Why might an OLS regression using actual messenger types give a biased estimate even though assignment was randomized?</li><li>A classmate divides 3.651 by 0.644 to estimate the effect of G. Explain the mistake. Use both rows to recover the two instrumental variable estimates.</li><li>Does random assignment guarantee the exclusion restriction? Give a field example and explain which estimate you would use to choose a recruitment strategy.</li></ol>
+  </div>
+  <details><summary>Show worked answer</summary><div class="solution">
+   <h4>a. Separate the rule from the people selected</h4>
+   <p>Assignment to the gossip strategy raised the probability of selecting at least one gossip by <b>64.4 percentage points</b> relative to a random draw. The strategy was randomized. The actual presence of a gossip was not.</p>
+   <p>Suppose that, even after controlling for E and the other regressors, better-connected villages are more likely to select a gossip. If those connections also increase calls independently, OLS attributes some of their effect to G. Under these two assumptions the bias is upward.</p>
+   <h4>b. Account for both changes</h4>
+   <p>The shortcut gives 3.651 ÷ 0.644 ≈ 5.67. It attributes the full change in calls to G, even though the probability of selecting an elder also rose by 32.8 percentage points.</p>
+   <p>Let g and e denote the coefficients on G and E in the authors’ linear model. Under exclusion, each assignment changes calls through these two indicators. The two rows give two equations.</p>
+   <p class="math">0.644g + 0.328e ≈ 3.651<br>0.230g + 0.842e ≈ −1.219</p>
+   <p>Multiply the first equation by 0.842 and the second by 0.328. Subtract the second from the first to eliminate e.</p>
+   <p class="math">(0.644 × 0.842 − 0.230 × 0.328)g<br>≈ 3.651 × 0.842 − (−1.219 × 0.328)<br>g ≈ 3.474 ÷ 0.467 ≈ 7.44</p>
+   <p>Substitute g into the second equation.</p>
+   <p class="math">e ≈ (−1.219 − 0.230 × 7.44) ÷ 0.842 ≈ −3.48</p>
+   <p>Using unrounded data, two-stage least squares gives <b>7.436</b> for G and <b>−3.475</b> for E, in households calling per village. The assignments move G and E in different proportions, which lets us solve for two coefficients. This tells us about relevance. It cannot establish exclusion. Both IV estimates have wide 95% intervals that include zero.</p>
+   <h4>c. Ask what else the strategy changed</h4>
+   <p>Randomization supports independence from pre-existing village characteristics. Exclusion also requires that assignment affect calls only through G and E, holding the controls fixed.</p>
+   <p>Imagine two villages with three messengers and no elders. One recruits a single gossip and the other recruits three. Both have G = 1 and E = 0. If the strategy changes how many gossips are recruited and the extra gossips attract more callers, the two indicators miss a channel. Exclusion would fail.</p>
+   <p><b>For a decision about the recruitment rule, compare assigned strategies.</b> For gossips versus random selection, the estimated difference is 3.65 additional calling households per village (p = 0.192). This includes changes in who carries the message. It is uncertain, and it answers a different question from the coefficient of 7.436 on G.</p>
+  </div></details>
+ </article>
+ <a class="next" href="#againChoice">Revisit your original choice ↓</a>
 </section>
 </main>
-<footer><div class="closing"><h2>Who would you tell <em>now?</em></h2>
+<footer><div class="closing" id="againChoice"><h2>Who would you tell <em>now?</em></h2>
  <p id="remember"></p><div id="rethink" class="pills"><button>Random</button><button>Gossips</button><button>Trusted</button><button>Both</button></div>
  <p id="after" aria-live="polite"></p>
- <p>In Haryana, fieldworkers could start with a question for 17 households. Who gets the word out? Asking about reach gave the largest estimated response in both trials. The clearest evidence came from comparing gossips with elders in Karnataka.</p>
+ <p>In Haryana, fieldworkers started by asking just 17 households who could spread the word. A simple question gave them a way to find promising messengers without mapping an entire village.</p>
  <a href="#story">Back to the rooftops ↑</a></div>
-<div class="credits wrap"><div><b>Using Gossips to Spread Information</b><br>Abhijit Banerjee, Arun G. Chandrasekhar, Esther Duflo &amp; Matthew O. Jackson<br><i>The Review of Economic Studies</i> (2019) · Sections 2–4 · Tables 1, 3, 7 and 8 · Figures 1 and 3</div>
-<div><a href="https://doi.org/10.1093/restud/rdz008">Journal article ↗</a><a href="https://stanford.edu/~arungc/BCDJ_gossip.pdf">Author’s PDF ↗</a><a href="https://github.com/arthd4/empirical-methods-gossips">Stata replication ↗</a><a href="https://github.com/arthd4/the-house-that-never-heard">Website code ↗</a></div>
-<small>Field Notes · An Empirical Methods project. The rooftop scene, network and messages are fictional. Artwork generated with AI.</small></div></footer>
+<div class="credits wrap"><div><b>Using Gossips to Spread Information</b><br>Theory and Evidence from Two Randomized Controlled Trials<br>Abhijit Banerjee, Arun G. Chandrasekhar, Esther Duflo &amp; Matthew O. Jackson<br><i>The Review of Economic Studies</i> (2019) · Sections 2–4 · Tables 1, 3, 7 and 8 · Figures 1 and 3</div>
+<div><a href="https://doi.org/10.1093/restud/rdz008">Journal article ↗</a><a href="https://stanford.edu/~arungc/BCDJ_gossip.pdf">Paper PDF ↗</a><a href="https://github.com/arthd4/empirical-methods-gossips">Stata replication ↗</a><a href="https://github.com/arthd4/the-house-that-never-heard">Website code ↗</a></div>
+<small>Field Notes · An Empirical Methods project. The rooftop scene, 20-home network and messages are fictional. The survey counts are our calculations using the authors’ data. Artwork generated with AI.</small></div></footer>
 </body></html>
