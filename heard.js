@@ -67,27 +67,9 @@ function pulse(time){
 const started=performance.now();
 requestAnimationFrame(pulse);
 
-// Prediction and trial comparisons stay in this tab only.
+// The campaign compares assigned recruitment strategies, with a random draw as reference.
 const strategies=['a random draw','gossips','trusted advisers','trusted gossips'];
 const options=[null,'w_gossip','w_trusted','w_trustgossip'];
-
-let original=null, pick=null;
-all('[data-pick]').forEach((button,i)=>{
-  button.setAttribute('aria-pressed','false');
-  button.onclick=()=>{
-    original??=i;
-    pick=i;
-    all('[data-pick]').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
-    $('#prediction').hidden=false;
-    $('#prediction').textContent='Your pick · '+strategies[i];
-    $('#verdict').hidden=false;
-    $('#verdict').textContent='You chose '+strategies[i]+'. Select another strategy to see how the estimated number of children changes.';
-    $('#remember').textContent='Your first choice was '+strategies[original]+'.';
-    if(campTouched || campSeen)showCamp(i);
-    location.hash='village';
-    $('#village').focus({preventScroll:true});
-  };
-});
 const campBtns=all('#strategy button'), symbols=[];
 for(let i=0;i<24;i++){
   const icon=svgItem($('#children'),'use',{href:'#child',x:66+(i%8)*55,y:105+Math.floor(i/8)*54});
@@ -103,9 +85,14 @@ function showCamp(i){
     el.style.opacity=Number(j<18+Math.round(change));
   });
   $('#campGap').textContent=r?'Estimated gain '+signed(change):'Reference group';
-  $('#campText').textContent=r?'Compared with a random draw, choosing '+strategies[i]+' gave an estimated '+fixed(change,2)+' more children vaccinated per village per month. That’s about '+Math.round(100*change/18.11)+'% of the random group’s mean.':'An average of 18.11 children received at least one vaccine per village in a month with a camp. Choose a nomination strategy to see its estimated effect.';
+  $('#campText').textContent=r?'Compared with a random draw, choosing '+strategies[i]+' gave an estimated '+fixed(change,2)+' more children vaccinated per village per camp month. That’s about '+Math.round(100*change/18.11)+'% of the random group’s mean.':'An average of 18.11 children received at least one vaccine per village in a month with a camp. Choose a nomination strategy to see its estimated effect.';
   $('#campCI').hidden=!r;
-  $('#uncertainty').textContent=r?'The 95% confidence interval includes zero. The data also allow for a substantial gain.':'Random selection is the benchmark. Select another strategy to see the uncertainty around the difference.';
+  $('#uncertainty').textContent=[
+    'The random group is the benchmark. Its mean counts children receiving at least one vaccine in a village in a month with a camp.',
+    'The gain over random selection is statistically significant at 10% and narrowly misses the 5% threshold.',
+    'Trusted advisers had a smaller estimated gain. The difference from a random draw is imprecisely estimated.',
+    'People nominated for both reach and trust also had a positive estimate, with a wide interval around it.'
+  ][i];
   if(r){
     const pos=x=>(x+3)*100/14+'%';
     $('#ciPlot i').style.left=pos(0);
@@ -116,37 +103,14 @@ function showCamp(i){
     $('#ciText').textContent='95% interval from '+fixed(r.lb)+' to '+fixed(r.ub)+' children · p = '+fixed(r.p);
   }
 }
-campBtns.forEach((b,i)=>b.onclick=()=>{campTouched=true; showCamp(i)});
-let campTouched=false, campSeen=false;
-$('#compareGossip').onclick=()=>{campTouched=true;showCamp(1)};
-showCamp(0);
-const campObserver=new IntersectionObserver(entries=>{
-  if(!entries[0].isIntersecting)return;
-  campObserver.disconnect();
-  campSeen=true;
-  if(!campTouched){
-    const target=pick??1;
-    if(reduced.matches)showCamp(target);
-    else setTimeout(()=>{if(!campTouched)showCamp(target)},550);
-  }
-},{threshold:.35});
-campObserver.observe($('.clinic'));
-$('#remember').textContent='Which strategy would you try at the next camp?';
-const responses=['A random draw takes no nomination survey.','This strategy had the largest estimate in Haryana.','Trusted advisers had a smaller estimate than gossips. The difference is uncertain.','Combining reach and trust did not give a larger estimate than reach alone. The difference is uncertain.'];
-all('#rethink button').forEach((b,i)=>b.onclick=()=>{
-  all('#rethink button').forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
-  $('#after').textContent=(original===null?'':original===i?'You kept your first choice. ':'You changed your mind. ')+responses[i];
-});
-
-// Equal numbers of stories, each transmission an independent Bernoulli draw.
-// Every new hearing can trigger further transmissions, even on a return walk.
-const residents=homes.map((_,j)=>j).filter(j=>j!==7&&j!==16);
-const resident=$('#resident');
-for(const j of residents)resident.add(new Option('Home '+nameOf(j),j));
-let seat=2, trial=0;
+campBtns.forEach((btn,i)=>btn.onclick=()=>showCamp(i));
+$('#compareGossip').onclick=()=>showCamp(1);
+showCamp(1);
+// A fixed simulation lets the two homes hear the same set of stories.
+let seat=5;
 const fromA=diffusion(7,3).totals, fromB=diffusion(16,3).totals;
 function sampleNews(){
-  let seed=4471+trial*2017;
+  let seed=4471;
   function random(){
     seed=(1664525*seed+1013904223)>>>0;
     return seed/4294967296;
@@ -164,96 +128,103 @@ function sampleNews(){
       step=next;
     }
   }
-  const n=records.filter(x=>x.src===7).length;
-  $('#counts').textContent='Times heard here · A '+n+'   /   B '+(records.length-n);
-  const list=$('#stories');
-  list.replaceChildren();
-  if(!records.length)list.textContent='No stories reached you this time.';
-  records.slice(0,4).forEach(({src,topic},i)=>{
-    const p=document.createElement('p');
-    p.className=src===7?'pink':'green';
-    p.innerHTML='<b>'+nameOf(src)+'</b> News about '+topic;
-    p.style.animationDelay=i*.25+'s';
-    list.append(p);
-  });
-  if(records.length>4)list.insertAdjacentHTML('beforeend','<small>+ '+(records.length-4)+' more hearings</small>');
+  return records;
 }
-function moveHome(j){
-  const label='Switch to home '+(j===2?12:3)+' →';
-  $('#retry').textContent=label;$('#swap').textContent=label;
-  seat=j;resident.value=j;
-  $('#ask').hidden=false;$('#answer').hidden=true;
-  sampleNews();
-}
-moveHome(2);
-const inboxObserver=new IntersectionObserver(entries=>{
-  if(entries[0].isIntersecting){
-    inboxObserver.disconnect();
-    if(!reduced.matches && trial===0 && seat===2)sampleNews();
-  }
-});
-inboxObserver.observe($('.inbox'));
-resident.onchange=()=>moveHome(+resident.value);
-$('#swap').onclick=$('#retry').onclick=()=>{
-  moveHome(seat===2?11:2);
-  if(innerWidth<=850) $('.inbox').scrollIntoView({block:'start'});
-};
-$('#again').onclick=()=>{trial++;moveHome(seat)};
-function reveal(vote){
-  $('#ask').hidden=true;$('#answer').hidden=false;
+function revealNetwork(){
   const chart=$('#views');chart.replaceChildren();
   const coord=i=>[homes[i][0]*5,homes[i][1]*2.53];
   for(const [u,v] of edges){
     const [x1,y1]=coord(u),[x2,y2]=coord(v);
     svgItem(chart,'line',{x1,y1,x2,y2,stroke:'#7794a7',opacity:.68,'stroke-width':1.7});
   }
-  const tally=[0,0,0];
+  
   homes.forEach((_,j)=>{
     const [x,y]=coord(j);
     const type=fromA[j]===fromB[j]?2:fromA[j]>fromB[j]?0:1;
     const source=j===7||j===16;
-    if(!source)tally[type]++;
+
     if(j===seat)svgItem(chart,'circle',{cx:x,cy:y,r:24,fill:'none',stroke:'#fff','stroke-dasharray':'4 3','stroke-width':2});
     svgItem(chart,'circle',{cx:x,cy:y,r:source?20:16,fill:source?'#091d3e':['#ff969e','#8feee1','#ccd3de'][type],stroke:'white'});
     svgItem(chart,'text',{x,y:y+6,'text-anchor':'middle',fill:source?'white':'#041932','font-size':17,'font-weight':'bold'},source?nameOf(j):['A','B','='][type]);
   });
-  $('#answerTitle').textContent=(vote==='Tie'?'Hard to choose? ':'You chose '+vote+'. ')+(fromA[seat]>fromB[seat]?'A has the local advantage here.':fromA[seat]<fromB[seat]?'B has the local advantage here.':'Both have the same local score.');
-  $('#voteTotals').textContent='On average, '+tally[1]+' of the 18 other homes hear more from B, '+tally[0]+' from A and '+tally[2]+' hear both equally often. The ring marks your home.';
-  $('#local').textContent='At home '+nameOf(seat)+', the expected number of hearings per story is '+fromA[seat]+' for A and '+fromB[seat]+' for B. Across the whole village, B leads with 11.125 expected hearings to A’s 7.25.';
 }
-all('[data-vote]').forEach(b=>b.onclick=()=>reveal(b.dataset.vote));
+const lines={
+  'a wedding':'There’s a wedding next week.',
+  'the fair':'The fair opens on Sunday.',
+  'a new shop':'A new shop has opened.',
+  'the cricket match':'The cricket match starts at four.',
+  'a concert':'The concert starts at sunset.',
+  'a bus route':'There’s a new bus route.',
+  'the market':'The market has moved.',
+  'a school play':'There’s a play at the school.'
+};
+let inboxTimers=[];
+function listen(){
+  inboxTimers.forEach(clearTimeout);
+  inboxTimers=[];
+  const inbox=$('#stories'), view=$('.guess'), records=sampleNews();
+  const animate=!reduced.matches;
+  $('#homeName').textContent='Home '+nameOf(seat);
+  $('#swap').textContent='Try home '+(seat===5?2:6)+' →';
+  inbox.replaceChildren();
+  const counter=[0,0];
+  const count=()=>$('#counts').textContent='Stories heard here    A · '+counter[0]+'      B · '+counter[1];
+  count();
+  revealNetwork();
+  $('#local').textContent='You heard more from '+(seat===5?'B':'A')+' at home '+nameOf(seat)+'. The ring marks your home. Each letter shows whose stories that home expects to hear more often across many runs. B has the higher score for the whole village.';
+  view.classList.toggle('waitingForNews',animate);
+  records.forEach(({src,topic},i)=>{
+    const msg=document.createElement('p');
+    msg.className=src===7?'pink':'green';
+    msg.innerHTML='<b aria-hidden="true">'+nameOf(src)+'</b><span>“'+lines[topic]+'”<small>First told by '+nameOf(src)+'</small></span>';
+    msg.hidden=animate;
+    inbox.append(msg);
+    const display=()=>{msg.hidden=false;counter[Number(src===16)]++;count()};
+    if(animate)inboxTimers.push(setTimeout(display,150+i*700));
+    else display();
+  });
+  if(animate)inboxTimers.push(setTimeout(()=>view.classList.remove('waitingForNews'),2950));
+}
+$('#swap').onclick=()=>{seat=seat===5?1:5;observer.disconnect();listen()};
+$('#again').onclick=()=>{observer.disconnect();listen()};
+const observer=new IntersectionObserver(entries=>{
+  if(entries.some(x=>x.isIntersecting)){observer.disconnect();listen()}
+},{threshold:.16});
+observer.observe($('.inbox'));
 
-// Reconstruct household counts from the two-by-two table in the README.
-// Positions are schematic. Permute independently of nomination order.
+// The order of dots is arbitrary. Only the counts correspond to real households.
 const survey=$('#surveyCanvas'), ctx=survey.getContext('2d');
 const phases=all('.surveyText article'), stepBtns=all('#surveyButtons button');
-const categories=[[3225,178],[3241,61]];
-const persons=[];
-categories.forEach(([total,named],g)=>{
-  for(let k=0;k<total;k++){
-    const j=(k*701+107)%total;
-    persons.push({g,j,all:(persons.length*503+331)%6466,rank:k<named?k+g*178:-1});
-  }
-});
-const labels=[['6,466','Households in the network survey'],['Two groups','3,225 above · 3,241 at or below'],['239','Households named at least once'],['74.5%','178 of 239 were above the median']];
+const labels=[
+  ['6,466','Households in the network survey'],
+  ['239','Households named at least once'],
+  ['74.5%','178 of 239 ranked above the village median'],
+  ['124 of 178','Above-median nominees outside the leadership category']
+];
 let phase=-1, frame, width, height;
 const shortScreen=matchMedia('(max-height: 550px)');
 const mobile=matchMedia('(max-width: 850px)');
 function drawSurvey(progress){
   const a=ease(progress), b=ease(progress-1), c=ease(progress-2);
   ctx.clearRect(0,0,width,height);
-  const spacing=Math.min(width/100,height/65), group=Math.min(width/102,height/67), final=Math.min(width/20,height/12);
-  const x0=(width-spacing*100)/2, y0=(height-spacing*65)/2;
-  for(const p of persons){
-    if(b===1&&p.rank<0)continue;
-    const allX=x0+(p.all%100+.5)*spacing,allY=y0+(Math.floor(p.all/100)+.5)*spacing;
-    const sideX=width/2+((p.g?2:-51)+p.j%49+.5)*group,sideY=height/2+(Math.floor(p.j/49)-32.5)*group;
-    const x=(allX+(sideX-allX)*a)*(1-c)+c*(width/2+(p.rank%20-9.5)*final);
-    const y=(allY+(sideY-allY)*a)*(1-c)+c*(height/2+(Math.floor(p.rank/20)-5.5)*final);
-    ctx.globalAlpha=p.rank<0?1-b:1;
-    ctx.fillStyle=a<.3?'#46648c':p.g?'#ad4966':'#00796f';
+  const spacing=Math.min(width/100,height/65), named=Math.min(width/20,height/12);
+  const finish=Math.min(width/18,height/10);
+  // First 239 are nominees. Of these 178 score above the median, 124 outside leadership.
+  for(let i=0;i<(a===1?239:6466);i++){
+    if(c===1&&i>=178)continue;
+    const j=(i*503+331)%6466;
+    const x0=width/2+(j%100-49.5)*spacing;
+    const y0=height/2+(Math.floor(j/100)-32)*spacing;
+    const x1=width/2+(i%20-9.5)*named;
+    const y1=height/2+(Math.floor(i/20)-5.5)*named;
+    const x2=width/2+(i%18-8.5)*finish;
+    const y2=height/2+(Math.floor(i/18)-4.5)*finish;
+    const x=(x0+(x1-x0)*a)*(1-c)+x2*c;
+    const y=(y0+(y1-y0)*a)*(1-c)+y2*c;
+    ctx.globalAlpha=i>=239?1-a:i>=178?1-c:1;
+    ctx.fillStyle=c>.35?(i<124?'#00796f':'#b9c9dc'):b>.25?(i<178?'#00796f':'#ad4966'):a>.2?'#2155ad':'#46648c';
     ctx.beginPath();
-    ctx.arc(x,y,spacing*.34*(1-c)*(1+.55*b)+final*.38*c,0,Math.PI*2);
+    ctx.arc(x,y,((1-a)*spacing*.35+a*named*.37)*(1-c)+c*finish*.38,0,Math.PI*2);
     ctx.fill();
   }
   ctx.globalAlpha=1;
@@ -269,7 +240,10 @@ function setSurvey(n){
   const start=phase;phase=n;
   $('#bigNum').textContent=labels[n][0];
   $('#surveyNote').textContent=labels[n][1];
-  $('#legend').style.visibility=n?'visible':'hidden';
+  $('#legend').style.visibility=n>=2?'visible':'hidden';
+  $('#legend').classList.toggle('leaders',n===3);
+  $('#legend span').textContent=n===3?'Outside category':'Above median';
+  $('#legend span+span').textContent=n===3?'Leaders':'At or below';
   stepBtns.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n)));
   phases.forEach((el,i)=>el.classList.toggle('show',n===i));
   cancelAnimationFrame(frame);
@@ -304,6 +278,83 @@ surveyHint();
 fitSurvey();scrollSurvey();
 window.addEventListener('scroll',scrollSurvey,{passive:true});
 window.addEventListener('resize',scrollSurvey);
+// Figure 3, from the replication's output/haryana_monthly.csv (month, b, SE).
+const monthly=[
+  ['Feb 2017',4.576165074676854,3.7590816],
+  ['Mar 2017',3.993700007163153,2.1819618],
+  ['Apr 2017',3.563017596738954,2.2175286],
+  ['May 2017',4.837615787090296,2.3896127],
+  ['Jun 2017',4.833107243025538,2.234792],
+  ['Jul 2017',5.139335724266817,2.330302],
+  ['Aug 2017',4.774780892422609,2.2600639],
+  ['Sep 2017',4.389389248623131,2.5155721],
+  ['Oct 2017',5.274207628596755,2.9364598],
+  ['Nov 2017',4.369469159220706,2.9610405],
+  ['Dec 2017',5.226611474441608,2.9047275],
+  ['Jan 2018',3.899996382732601,2.6202118],
+  ['Feb 2018',5.522147178022284,2.9985814],
+  ['Mar 2018',3.788264027167864,2.8556066]
+];
+const trend=$('#trend');
+for(let n=0;n<=10;n+=2){
+  const rule=document.createElement('span');
+  rule.textContent=n;
+  rule.style.bottom=n*10+'%';
+  trend.append(rule);
+}
+const months=monthly.map(([label,b,se],i)=>{
+  const btn=document.createElement('button');
+  btn.style.setProperty('--value',b*10+'%');
+  btn.style.setProperty('--se',se*10+'%');
+  btn.style.setProperty('--delay',i*.065+'s');
+  btn.setAttribute('aria-label',label+', '+fixed(b,2)+' additional children, standard error '+fixed(se,2));
+  btn.innerHTML='<span></span><b></b>';
+  btn.onpointerenter=e=>{if(e.pointerType==='mouse')showMonth(i)};
+  btn.onclick=btn.onfocus=()=>showMonth(i);
+  btn.onkeydown=e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();months[Math.min(13,Math.max(0,i+(e.key==='ArrowRight'?1:-1)))].focus();
+    }
+  };
+  trend.append(btn);
+  return btn;
+});
+function showMonth(i){
+  const [month,b,se]=monthly[i];
+  months.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+  $('#monthReadout').textContent=month+'  ·  '+signed(b,2)+' children  ·  SE '+fixed(se,2);
+}
+showMonth(0);
+const chartObserver=new IntersectionObserver(entries=>{
+  if(entries.some(e=>e.isIntersecting)){trend.classList.add('draw');chartObserver.disconnect()}
+},{threshold:.2});
+chartObserver.observe(trend);
+for(let i=0;i<70;i++){
+  const dot=document.createElement('i');
+  if(i<31)dot.className='drawn';
+  $('#randomDraw').append(dot);
+}
 
-
+// Return the network to the locations used at the start of the story.
+const lastMap=$('#lastMap');
+const links=edges.map(()=>svgItem(lastMap,'line',{stroke:'#84fae2','stroke-width':2.5}));
+const lanterns=roofs.map(()=>svgItem(lastMap,'circle',{fill:'#abffea',r:8}));
+function closeScene(){
+  const box=lastMap.getBoundingClientRect();
+  if(box.top>innerHeight||box.bottom<0)return;
+  const t=reduced.matches?1:ease((innerHeight-box.top)/Math.min(innerHeight*.84,box.height*.85));
+  lastMap.style.opacity=1-t;
+  $('#closing').style.setProperty('--light',.36+.64*t);
+  if(t===1)return;
+  const locs=homes.map(([x,y],i)=>{
+    const cx=(1-t)*(625+10*x)+roofs[i][0]*t;
+    const cy=(1-t)*(28+8.4*y)+roofs[i][1]*t;
+    lanterns[i].setAttribute('cx',cx);lanterns[i].setAttribute('cy',cy);
+    return [cx,cy];
+  });
+  edges.forEach(([i,j],k)=>['x1','y1','x2','y2'].forEach((key,n)=>links[k].setAttribute(key,locs[n<2?i:j][n%2])));
+}
+window.addEventListener('scroll',closeScene,{passive:true});
+window.addEventListener('resize',closeScene);
+closeScene();
 })();

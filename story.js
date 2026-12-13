@@ -130,6 +130,10 @@ for(const [key,values] of groups) {
     const dot=document.createElement('i');
     dot.style.setProperty('--delay', Math.round(.008*strip.childElementCount*1000)+'ms');
     dot.style.left=xPos(n)+'%';
+    if(key==='Gossips' && n>58){
+      dot.classList.add('outlier');
+      dot.style.setProperty('--beat',(.8+values.filter(x=>x>58 && x<n).length*.62)+'s');
+    }
     dot.setAttribute('aria-hidden','true');
     const tied=values.filter(x=>x===n).length;
     const inspect=()=>$('#inspect').textContent=key+' · '+tied+(tied===1?' village':' villages')+' with '+n+(n===1?' call':' calls')+'.';
@@ -247,7 +251,14 @@ all('.jump,[data-step]').forEach(el=>el.onclick=()=>{
     $('#spread').scrollIntoView({behavior:'instant'});
     return;
   }
-  const offset=innerWidth<=850?Math.min(innerHeight*.70,$('.dots').offsetHeight):innerHeight*.17;
+  // On narrow screens the slider changes the height of the sticky plot.
+  // Measure the incoming layout before aligning the next heading under it.
+  if(innerWidth<=850){
+    displayChapter(i);
+    window.scrollBy({top:chapters[i].getBoundingClientRect().top-$('.dots').offsetHeight,behavior:'instant'});
+    return;
+  }
+  const offset=innerHeight*.17;
   window.scrollBy({top:chapters[i].getBoundingClientRect().top-offset,behavior:reduced.matches?'instant':'smooth'});
 });
 window.addEventListener('resize',advanceStory);
@@ -340,16 +351,16 @@ function render() {
     row.onpointerenter=ev=>{if(ev.pointerType==='mouse')highlight();};
     tr.onclick=highlight;
   }
-  $('#inspectRow').textContent='Select a line to inspect the gap and highlight its table row.';
+  $('#inspectRow').textContent='Select a line to see the difference and highlight its table row.';
   all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===key)));
   let text;
   if(raffle) text = direct ?
-    'Gossips brought in an estimated 4.87 more households than elders. That interval lies above zero. Against random selection, the estimate is 3.65 and its interval includes zero.' :
-    'Gossips rank above random selection and elders rank below it. Both intervals include zero. Switch the comparison to test gossips against elders directly.';
+    'Compared with elders, gossip recruitment brought in an estimated 4.87 more calling households per village (p = 0.032). Against a random draw the gain was 3.65, with greater uncertainty (p = 0.192).' :
+    'Gossips had the highest estimate and elders the lowest. Switch the comparison to see the direct test of the 4.87-household gap between them.';
   else {
-    text = 'Starting with gossips brought an estimated '+fixed(points.b,2)+' extra '+unit+'. That’s '+Math.round(100*points.b/mean[key])+'% of the random-group average of '+mean[key].toFixed(2)+'. ';
-    text += (points.lb>0 ? 'The interval lies above zero for this dose. Interpret this alongside the other vaccine outcomes.' : 'The 95% interval also allows for no gain.');
-    if (main) text += direct?' Gossips rank first, though the gaps against other nominees are imprecise.':' All three nominated groups have positive estimates, with the largest for gossips.';
+    text = 'Compared with random selection, recruiting gossips brought an estimated '+fixed(points.b,2)+' extra '+unit+'. That’s about '+Math.round(100*points.b/mean[key])+'% of the random group’s average of '+mean[key].toFixed(2)+'. ';
+    text += 'The difference is significant at '+(points.p<.05?'5%':'10% but falls short of the 5% threshold')+' (p = '+fixed(points.p)+').';
+    if(main && direct) text+=' The smaller gaps against the other nominees are less precise.';
   }
   $('#takeaway').textContent = text;
   $('#source').textContent = raffle ? 'Table 1A · Adjusted village comparisons. SE = robust standard error.' :
