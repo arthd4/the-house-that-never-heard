@@ -487,3 +487,26 @@ h1{font-size:clamp(74px,min(8.5vw,13vh),165px);line-height:.93;margin:.19em 0 .1
  #stories{margin-top:12px;min-height:280px}
  #stories p{padding:6px 16px 6px 10px}
 }
+
+/* A short sample note below the raffle, outside the sticky chart. */
+#raffleResult{padding-top:0}
+#raffleSample{border-top:0;border-bottom:1px solid var(--line)}
+#raffleSample summary{color:var(--blue);font-size:16px;line-height:1.4}
+#raffleSample p{font-size:16px;max-width:76ch}
+
+/* Keep comparison labels, units and p-values aligned across both results. */
+.summary .stats{column-gap:6%;row-gap:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat{display:grid;grid-template-rows:subgrid;grid-row:span 6;align-items:start}
+.stat b{display:block;margin-top:12px;font-size:17px;line-height:1.35;text-wrap:balance}
+.stat p{line-height:1.42}
+.stat small,.stat span{display:block;font-size:14px;line-height:1.4;margin-top:10px}
+.stat small{color:var(--mint);font-variant-numeric:tabular-nums}
+.stat span{color:#d1dfef}
+@supports not (grid-template-rows:subgrid){.stat{display:block;grid-row:auto}}
+@media(max-width:600px){
+ .summary .stats{grid-template-columns:1fr;row-gap:23px}
+ .stat{display:block;grid-row:auto}
+ .stat+.stat{padding-top:22px;border-top:1px solid #ffffff42}
+ .stat b{margin-top:7px}
+ .stat small,.stat span{margin-top:6px}
+}

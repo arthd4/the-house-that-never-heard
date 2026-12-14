@@ -10,8 +10,8 @@
 <link rel="preload" href="rooftops.webp" as="image">
 <link rel="stylesheet" href="style.css?v=4">
 <script defer src="estimates.js?v=2"></script>
-<script defer src="story.js?v=8"></script>
-<link rel="stylesheet" href="heard.css?v=8">
+<script defer src="story.js?v=9"></script>
+<link rel="stylesheet" href="heard.css?v=9">
 <script defer src="heard.js?v=8"></script>
 </head>
 <body>
@@ -47,8 +47,8 @@
    <div class="kicker">01 &nbsp; / &nbsp; A question for the village</div>
    <h2 id="decision">Whose news <em>travels far?</em></h2>
    <p>Imagine a fair is coming to the village. If you wanted everyone to hear about it, whom would you tell?</p>
-   <p>Mapping a whole village is costly. Researchers in India tried a simpler approach. They asked villagers a question like this and called the people nominated for spreading news <b>“gossips”</b>.</p>
-   <p>Could villagers identify good messengers without knowing every connection on the map?</p>
+   <p>Researchers in India asked villagers a question like this. They called the people nominated for spreading news <b>“gossips”</b>.</p>
+   <p>Villagers were good at spotting people whose news travelled far. Recruiting gossips led to the highest estimated participation in both experiments, from a phone raffle in Karnataka to vaccination camps in Haryana.</p>
    <a href="#village" class="next">Follow a message ↓</a>
   </div>
  </section>
@@ -162,11 +162,11 @@
   </article>
   <article data-cut="-1"><h3>Would people listen to elders?</h3>
    <p>In these villages, messengers came from a list of respected elders. Would their standing in the community help the news travel?</p>
-   <p>At most, <b>34 households</b> called in an elder village. The largest response in the random group was 58.</p>
+   <p>At most, <b>34 households</b> called in an elder village. In the sample shown here, the largest response in the random group was 58.</p>
    <button class="jump" data-to="2">Add the gossips ↓</button>
   </article>
   <article data-cut="-1"><h3>Watch the blue dots on the right.</h3>
-   <p>Now the messengers come from the list of people villagers nominated for spreading news. Three villages exceed the random group’s record of 58.</p>
+   <p>Now the messengers come from the list of people villagers nominated for spreading news. In three of these villages, more than 58 households called.</p>
    <p>In one village, <b>109 households called.</b></p>
    <button class="jump" data-to="3">Compare large responses ↓</button>
   </article>
@@ -183,10 +183,15 @@
    <div class="dist"><div id="bands"></div><div id="axis" aria-hidden="true"></div>
     <input type="range" id="cut" min="-1" max="109" value="-1" aria-label="Highlight villages with more calls than this number"></div>
    <div id="inspect" role="status"></div>
-   <figcaption>One dot per village. Figure 1 sample · 201 villages after the authors’ launch filter. The regression uses 212.</figcaption>
+   <figcaption>One dot per village. Figure 1 shows 201 villages. The regression uses 212. See the sample note below.</figcaption>
  </figure>
 </section>
 <div id="raffleResult" class="wrap finding">
+ <details id="raffleSample">
+  <summary>Why does the chart show 201 of the 213 villages?</summary>
+  <p>In one village assigned to random selection, a messenger put up posters about the raffle. The village recorded <b>106 calls</b>. The researchers wanted to study how news travelled by word of mouth, so they excluded this village from the main analysis. That left <b>212 villages</b> for the regression.</p>
+  <p>For Figure 1, the authors also left out 11 villages where the campaign did not take off. Our chart follows their sample of <b>201 villages</b>. This is why the highest count shown for the random group is 58.</p>
+ </details>
  <div>
   <div class="kicker">Karnataka · 212 villages</div>
   <h3>Almost five more households called per village.</h3>
@@ -203,7 +208,7 @@
   <p>The main comparison asks what happens when a team <b>changes its recruitment rule</b>. A different question is how many more households call when the messengers include at least one nominated gossip. A random draw or a choice of elders can also include one.</p>
   <p>Accounting for the presence of an elder and the other controls, ordinary least squares (OLS) gives an estimated difference of <b>3.79 households</b> (p = 0.043). Villages with more nominees may be more likely to draw a gossip, so this comparison depends on how well the controls address selection.</p>
   <p>The authors also use random assignment to the gossip and elder strategies as instruments for the actual presence of each type. This instrumental variables (IV) estimate is <b>7.44 households</b> (p = 0.081), significant at 10% but imprecise. It requires that assignment affect calls only through these two indicators, given the controls. For example, this could fail if recruiting a second gossip matters too.</p>
-  <p class="sample">Table 1A, columns 1, 2 and 5. The regression includes 212 villages. The distribution above uses the 201 where the campaign got started, following Figure 1. The overlap count comes from our replication.</p>
+  <p class="sample">Table 1A, columns 1, 2 and 5. The overlap count comes from our replication.</p>
  </details>
  <a class="next" href="#camp">From a phone raffle to vaccination ↓</a>
 </div>
@@ -271,8 +276,19 @@
     <p>Can you find good messengers without mapping a whole village? In two experiments in India, researchers asked residents who spreads news well. Recruiting the people they named, the “gossips”, led to the largest estimated response in both trials.</p>
    </div>
    <div class="stats">
-     <div><div class="kicker">Karnataka · Raffle</div><strong>+4.87</strong><p>more households called per village, on average, when messengers were drawn from gossip nominees instead of respected elders.</p></div>
-     <div><div class="kicker">Haryana · Vaccination</div><strong>+4.90</strong><p>more children vaccinated per village per camp month compared with random selection. The estimated gain is about 27% of the random group’s mean.</p></div>
+     <div class="stat"><div class="kicker">Karnataka · Raffle</div>
+       <b>Gossips vs. respected elders</b>
+       <strong>+4.87</strong>
+       <p>Additional households calling per village</p>
+       <small>p = 0.032</small>
+     </div>
+     <div class="stat"><div class="kicker">Haryana · Vaccination</div>
+       <b>Gossips vs. random selection</b>
+       <strong>+4.90</strong>
+       <p>Additional children vaccinated per village per camp month</p>
+       <small>p = 0.051</small>
+       <span>About 27% of the random group’s mean</span>
+     </div>
    </div>
   </article>
   <div class="lesson"><h3>What makes a nomination useful?</h3>
@@ -320,7 +336,8 @@
    <details><summary>How do the nomination strategies compare?</summary><p>For the number of children receiving any vaccine, the news-spreaders have the largest estimate. But the gaps against trusted people (+3.05) and trusted news-spreaders (+2.53) both have wide intervals that include zero. In Karnataka, the estimate against respected elders is more precise relative to its size. Elders and trusted advisers were tested in different states, with different outcomes.</p><p>The four dose-specific outcomes overlap. A child can receive several vaccines. Looking at several tests also increases the chance of finding a small p-value by chance. The intervals here are for individual comparisons.</p></details>
    <details><summary>What goes into the numbers?</summary><p><b>Haryana.</b> We compare villages served by the same primary health centre in the same year and month and account for incentive assignments. Outcomes are counts per village per month with a recorded camp. Our chart follows Figure 3 with village-clustered Stata standard errors and a separate monthly file covering February 2017 to March 2018. The pooled estimates keep the authors’ full Table 3 sample, including 126 observations dated outside that window. Fifteen records lack vaccine-specific outcomes. The pentavalent vaccine protects against five diseases, and the dose numbers mark successive doses.</p>
    <p>We allow outcomes in the same village to be correlated across months. With the paper’s correction for village-clustered standard errors, the main estimate is 4.903 (SE 2.503, p = 0.051). Stata’s default correction counts the absorbed fixed effects differently (SE 2.958, p = 0.098). Both 95% intervals include zero.</p>
-   <p><b>Karnataka.</b> Three or five households started the news in each village. The model adjusts for the assigned number of messengers, nomination counts and missing-count indicators, using robust standard errors. The adjusted regression uses the authors’ 212 villages. Figure 1 applies an extra filter that excludes 11 villages where the authors report the experiment did not get started. This is why the chart and regression have different sample sizes. The recorded numbers of gossip nominees differ across groups. Without the controls, the estimated gossip advantage over random selection is 4.26 households instead of 3.65. Neither estimate rules out zero at 5%.</p>
+   <p><b>Karnataka.</b> In each village, researchers selected three or five households to spread the news about the raffle. Of the original 213 villages, the authors excluded one in the random group where a messenger advertised the raffle using posters. That village recorded 106 calls. The regression uses the remaining 212 villages. Figure 1 also excludes 11 villages where the campaign did not take off, leaving 201.</p>
+   <p>The model adjusts for the assigned number of messengers, nomination counts and missing-count indicators, using robust standard errors. The recorded numbers of gossip nominees differ across groups. Without the controls, the estimated gossip advantage over random selection is 4.26 households instead of 3.65. Neither estimate rules out zero at 5%.</p>
    <p>We compare the strategy assigned to a village, even if a random draw happens to include a well-connected person. Direct comparisons use the estimated covariance between coefficients. All p-values are two-sided.</p></details>
   </div>
   <a class="next" href="#questions">Test your interpretation ↓</a>
@@ -345,8 +362,8 @@
  <article>
   <div class="kicker">Question 2<small>Karnataka · Table 1A</small></div>
   <div class="prompt">
-   <h3>Did more households call when gossips spread the news?</h3>
-   <p>In the Karnataka regression, the estimated coefficients for gossip and elder assignment are 3.65 and −1.22. Random selection is the reference group. The standard error of the difference is 2.25. Can we reject the hypothesis that the two strategies are equally effective at the 5% level? Use a two-sided critical value of 1.97.</p>
+   <h3>Were gossips more effective than village elders at spreading news about the raffle?</h3>
+   <p>Researchers counted how many households called in each village. In the Karnataka regression, the estimated coefficients for gossip and elder assignment are 3.65 and −1.22. Random selection is the reference group. The standard error of the difference is 2.25. Can we reject the hypothesis that the two strategies are equally effective at the 5% level? Use a two-sided critical value of 1.97.</p>
   </div>
   <details><summary>Show worked answer</summary><div class="solution">
    <h4>Yes. The estimated difference is 4.87 households per village.</h4>

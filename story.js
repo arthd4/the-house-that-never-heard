@@ -360,7 +360,7 @@ function render() {
   else {
     text = 'Compared with random selection, recruiting gossips brought an estimated '+fixed(points.b,2)+' extra '+unit+'. That’s about '+Math.round(100*points.b/mean[key])+'% of the random group’s average of '+mean[key].toFixed(2)+'. ';
     text += 'The difference is significant at '+(points.p<.05?'5%':'10% but falls short of the 5% threshold')+' (p = '+fixed(points.p)+').';
-    if(main && direct) text+=' The smaller gaps against the other nominees are less precise.';
+    if(main && direct) text+=' The estimated gains over the other two nomination strategies are smaller, and neither difference is statistically significant at the 10% level.';
   }
   $('#takeaway').textContent = text;
   $('#source').textContent = raffle ? 'Table 1A · Adjusted village comparisons. SE = robust standard error.' :
