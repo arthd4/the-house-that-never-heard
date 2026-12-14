@@ -265,6 +265,21 @@ window.addEventListener('resize',advanceStory);
 window.addEventListener('scroll',advanceStory,{passive:true});
 advanceStory();
 
+// Header shortcuts skip the animated sections. Jump directly so those
+// sections cannot change height midway through a long smooth scroll.
+all('.skip, header a[href="#results"], header a[href="#evidence"], header a[href="#questions"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const root=document.documentElement;
+    const target=$(link.hash);
+    root.style.scrollBehavior='auto';
+    requestAnimationFrame(()=>{
+      root.style.removeProperty('scroll-behavior');
+      if(location.hash===link.hash)target.scrollIntoView({behavior:'instant'});
+    });
+  });
+});
+
 // Quiet synthesized birdsong, enabled only on request.
 let sound, timer;
 function birds() {
